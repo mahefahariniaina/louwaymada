@@ -17,7 +17,7 @@ SITE = "https://louwaymada.com"
 WHATSAPP = "261329039795"
 PHONE = "+261 32 90 397 95"
 EMAIL = "contact@louwaymada.com"   # redirigée vers le Gmail de Mahefa (Porkbun)
-HOURS = "7j/7 · aéroport à toute heure, sur réservation"
+HOURS = "7j/7 et 24h/24 · devis rapide sur WhatsApp"
 # ────────────────────────────────────────────────────────────────────
 
 LOGO = ('<img class="logo-img logo-col" src="/assets/img/logo/logo-horizontal-couleur.svg" '
@@ -122,7 +122,7 @@ def quote_form(title="Votre devis en 2 minutes", sub="Réponse rapide sur WhatsA
 <option>Autre demande</option>
 </select></div>
 <div class="field-row">
-<div class="field"><label for="q-depart">Départ *</label><input id="q-depart" name="depart" required placeholder="Antananarivo"></div>
+<div class="field"><label for="q-depart">Départ *</label><input id="q-depart" name="depart" required placeholder="Ville, hôtel, aéroport…"></div>
 <div class="field"><label for="q-dest">Destination *</label><input id="q-dest" name="destination" required placeholder="Antsirabe…"></div>
 </div>
 <div class="field-row">
@@ -216,7 +216,7 @@ BUSINESS = {
     "slogan": "Madagascar, en toute confiance",
     "telephone": PHONE.replace(" ", ""),
     "email": EMAIL,
-    "priceRange": "120 000 Ar / jour - 3 200 000 Ar / mois",
+    "priceRange": "À partir de 120 000 Ar / jour",
     "currenciesAccepted": "MGA, EUR",
     "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
     "areaServed": {"@type": "Country", "name": "Madagascar"},
@@ -225,8 +225,8 @@ BUSINESS = {
     "makesOffer": [
         {"@type": "Offer", "name": "Journée avec chauffeur à Antananarivo", "price": "120000", "priceCurrency": "MGA"},
         {"@type": "Offer", "name": "Journée avec chauffeur en province", "price": "230000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Location au mois avec chauffeur, lundi au vendredi", "price": "2400000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Location au mois avec chauffeur, 7 jours sur 7", "price": "3200000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Location au mois avec chauffeur (entreprises et ONG), sur devis",
+         "priceSpecification": {"@type": "PriceSpecification", "minPrice": "2400000", "priceCurrency": "MGA"}},
     ],
 }
 
@@ -236,10 +236,11 @@ LLMS = """# LouWay Mada
 > LouWay Mada loue un minibus 12 places climatisé avec chauffeur à Antananarivo (Madagascar), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
 ## Prix (carburant en plus, même prix de 1 à 12 passagers)
-- Journée avec chauffeur à Antananarivo (6 h – 19 h, 25 km autour) : 120 000 Ar
+- Journée avec chauffeur à Antananarivo (25 km autour) : 120 000 Ar
 - Journée avec chauffeur en province (repas et nuit du chauffeur compris) : 230 000 Ar
-- Location au mois, lundi au vendredi : 2 400 000 Ar ; 7 jours sur 7 : 3 200 000 Ar (chauffeur, assurance, entretien compris)
-- Transfert aéroport Ivato : sur devis, à toute heure sur réservation
+- Location au mois pour entreprises et ONG : à partir de 2 400 000 Ar par mois, sur devis (chauffeur, assurance, entretien compris)
+- Transfert aéroport Ivato : sur devis, 7j/7 et 24h/24 sur réservation
+- Disponibilité : 7j/7 et 24h/24 pour répondre aux demandes de devis
 
 ## Contact
 - WhatsApp et téléphone : {PHONE}
@@ -325,20 +326,17 @@ def page(meta, body):
 
 
 # Section « Nos chauffeurs » (accueil + à propos) : parcours de l'équipe, sans fiche nominative.
-CHAUFFEURS = """<section class="section" id="chauffeurs"><div class="container">
-<div class="head-row"><div><span class="label">Nos chauffeurs</span><h2>Des professionnels de la route, en ville comme en province</h2></div></div>
-<p class="lead" style="margin:0 0 36px">Nos chauffeurs ne débutent pas. Ils ont passé des années au volant, dans les rues de Tana comme sur les routes nationales.</p>
-<div class="grid g2">
-<div class="card driver-path"><span class="big">15 ans de taxi</span><h3>Puis chauffeur personnel</h3><p>Des années de taxi dans les rues d'Antananarivo, puis chauffeur personnel, avec de nombreux longs trajets en région et sur les routes nationales. La ville, il la connaît rue par rue.</p></div>
-<div class="card driver-path"><span class="big">7 ans et +</span><h3>Sur les routes nationales, en taxi-brousse</h3><p>Plus de 7 ans sur les grandes lignes nationales : ils connaissent les routes, les étapes, les passages difficiles et les bons arrêts.</p></div>
-</div>
-<div class="reasons" style="margin-top:48px">
-<div class="reason"><span class="n">{{ICON:route}}</span><div><h3>Ils connaissent la route</h3><p>Embouteillages de Tana, routes régionales, RN2, RN4, RN7 : ils savent quand partir, par où passer et où s'arrêter.</p></div></div>
-<div class="reason"><span class="n">{{ICON:chat}}</span><div><h3>Ils vous comprennent</h3><p>Ils parlent malgache et français, et comprennent l'anglais : aucune ambiguïté, que vous soyez touriste, de la diaspora ou d'ici.</p></div></div>
-<div class="reason"><span class="n">{{ICON:shield}}</span><div><h3>Zéro alcool, zéro tabac</h3><p>Nos chauffeurs ne boivent pas et ne fument pas. Vous voyagez dans un véhicule sain, avec quelqu'un de lucide au volant.</p></div></div>
-<div class="reason"><span class="n">{{ICON:heart}}</span><div><h3>Ouverts et accueillants</h3><p>Sociables, discrets et ponctuels : ils vous mettent à l'aise dès la prise en charge, en famille comme en rendez-vous d'affaires.</p></div></div>
-</div>
-</div></section>"""
+CHAUFFEURS = """<section class="section" id="chauffeurs"><div class="container"><div class="drivers">
+<div class="drivers-intro"><span class="label">Nos chauffeurs</span>
+<h2>Des pros de la route, en ville comme en province</h2>
+<p>Des années de taxi dans les rues de Tana, plus de 7 ans sur les routes nationales : ils savent quand partir, par où passer et où s'arrêter.</p></div>
+<ul class="drivers-points">
+<li>{{ICON:route}}<span><b>15 ans de taxi à Tana</b>Puis chauffeur personnel, en ville et en région</span></li>
+<li>{{ICON:map}}<span><b>7 ans et + sur les nationales</b>RN2, RN4, RN7 : routes, étapes, bons arrêts</span></li>
+<li>{{ICON:chat}}<span><b>Malgache et français</b>Et ils comprennent l'anglais</span></li>
+<li>{{ICON:shield}}<span><b>Zéro alcool, zéro tabac</b>Ponctuels, discrets et accueillants</span></li>
+</ul>
+</div></div></section>"""
 
 
 def render(body):
