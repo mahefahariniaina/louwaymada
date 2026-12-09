@@ -1,7 +1,7 @@
 /* LouwayMada — feuille de style principale (charte v1) */
 :root{
   --blue:#1261F3;--blue-dark:#0A4BC4;--orange:#FF9D2E;--navy:#0B1F3A;--grey:#5B6B80;
-  --bg:#F5F7FB;--pale:#E8F0FE;--white:#fff;--line:#E2E7EF;--wa:#25D366;--wa-dark:#1DA851;
+  --bg:#F5F7FB;--pale:#E8F0FE;--white:#fff;--line:#E2E7EF;--wa:#0F8A47;--wa-dark:#0B6E38;
   --radius:16px;--shadow:0 10px 30px rgba(11,31,58,.08);
   --title:"Nunito",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif;
 }
@@ -241,7 +241,10 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 @media (max-width:600px){
   body{font-size:16px}
   .g4,.footer-grid{grid-template-columns:1fr}
-  .field-row,.specs{grid-template-columns:1fr 1fr}
+  .field-row{grid-template-columns:1fr}
+  .specs{grid-template-columns:1fr 1fr}
+  .wa-float{width:52px;height:52px;right:14px;bottom:14px}
+  .site-footer{padding-bottom:90px}
   .cta{padding:48px 22px;border-radius:22px}
   .quote{padding:22px}
   .logo-car{height:32px} .logo-name{font-size:24px}
@@ -299,14 +302,29 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 .aside-list li{margin-bottom:8px}
 @media (max-width:900px){.article-grid{grid-template-columns:minmax(0,1fr);gap:32px}.article-aside{position:static}}
 
-/* Menu : 9 liens -> passage en menu mobile sous 1150 px */
-.nav a{white-space:nowrap}
-@media (max-width:1150px){
-  .nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
-  .nav.open{display:flex}
-  .nav a{padding:13px 0;border-bottom:1px solid var(--line)}
-  .nav .btn{margin-top:14px;border:0}
-  .menu-toggle{display:block}
+/* Menu : Services (déroulant), Tarifs, Blog, Contact */
+.nav{gap:30px}
+.nav > a,.dd-toggle{white-space:nowrap}
+.dropdown{position:relative}
+.dd-toggle{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;color:var(--navy);font:500 15px var(--text)}
+.dd-toggle:hover,.dd-toggle.is-active,.dd-toggle[aria-expanded=true]{color:var(--blue)}
+.chev{width:16px;height:16px;transition:transform .2s}
+.dd-toggle[aria-expanded=true] .chev{transform:rotate(180deg)}
+.dd-menu{display:none;position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%);width:330px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+.dd-menu:before{content:"";position:absolute;top:-20px;left:0;right:0;height:20px}
+.dd-toggle[aria-expanded=true] + .dd-menu{display:block}
+@media (hover:hover) and (min-width:901px){.dropdown:hover .dd-menu{display:block}.dropdown:hover .chev{transform:rotate(180deg)}}
+.dd-menu a{display:block;padding:11px 14px;border-radius:10px;text-decoration:none;white-space:normal}
+.dd-menu a:hover,.dd-menu a:focus-visible,.dd-menu a[aria-current=page]{background:var(--pale)}
+.dd-menu b{display:block;color:var(--navy);font-weight:600;font-size:15px}
+.dd-menu small{display:block;color:var(--grey);font-size:13px;line-height:1.4}
+@media (max-width:900px){
+  .nav{gap:0}
+  .dropdown{border-bottom:1px solid var(--line)}
+  .dd-toggle{width:100%;justify-content:space-between;padding:13px 0;font-size:16px}
+  .dd-menu{position:static;transform:none;width:auto;border:0;box-shadow:none;padding:0 0 10px;border-radius:0}
+  .dd-menu:before{display:none}
+  .dd-menu a{padding:9px 12px;border-bottom:0}
 }
 
 .driver-path .big{display:block;font:900 40px/1 var(--title);color:var(--blue);margin-bottom:14px}
@@ -322,7 +340,19 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 
 /* Blog : filtres par rubrique */
 .blog-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.blog-filters button{font:600 15px var(--body,inherit);padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.blog-filters button{font:600 15px var(--text);padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
 .blog-filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .post-row[hidden]{display:none}
 .legal h2{margin-top:40px}
+
+/* Accessibilité : ancres sous le header collant, focus clavier visible */
+[id]{scroll-margin-top:92px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+
+/* Carte véhicule (en attendant les photos) */
+.vehicle-card{min-height:320px;border-radius:var(--radius);background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:32px}
+.vehicle-card svg{width:56px;height:56px;color:var(--orange);margin-bottom:auto}
+.vehicle-card b{font:900 28px/1.2 var(--title)}
+.vehicle-card span{color:rgba(255,255,255,.75)}
+.vehicle-card a{color:var(--orange);font-weight:600;text-decoration:none;margin-top:8px}
+.wa-note{font-size:14px;color:var(--grey);text-align:center;margin:10px 0 0}

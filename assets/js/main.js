@@ -4,8 +4,35 @@
   var nav = document.getElementById('nav');
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  }
+  function setMenu(open) {
+    if (!toggle || !nav) return;
+    nav.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  }
+
+  // Menu déroulant « Services » : clic, clavier (Échap) et clic à l'extérieur
+  var dd = document.querySelector('.dd-toggle');
+  if (dd) {
+    var setDd = function (open) { dd.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    dd.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setDd(dd.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.dropdown')) setDd(false);
+    });
+    dd.parentNode.addEventListener('mouseleave', function () {
+      if (window.matchMedia('(min-width:901px)').matches) setDd(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (dd.getAttribute('aria-expanded') === 'true') { setDd(false); dd.focus(); }
+      else if (nav && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
     });
   }
 
@@ -19,16 +46,11 @@
         var el = form.elements[name];
         return el && el.value ? el.value.trim() : '';
       };
-      var frDate = function (v) {
-        var d = v.split('-');
-        return d.length === 3 ? d[2] + '/' + d[1] + '/' + d[0] : v;
-      };
 
       var lines = ['*DEMANDE CLIENT – LouwayMada*', ''];
       if (get('service')) lines.push('• Prestation : ' + get('service'));
       if (get('depart')) lines.push('• Départ : ' + get('depart'));
       if (get('destination')) lines.push('• Destination : ' + get('destination'));
-      if (get('date')) lines.push('• Date : ' + frDate(get('date')));
       if (get('periode')) lines.push('• Dates / période : ' + get('periode'));
       if (get('jours')) lines.push('• Nombre de jours : ' + get('jours'));
       if (get('mois')) lines.push('• Durée : ' + get('mois') + ' mois');
@@ -43,13 +65,14 @@
       lines.push('• Envoyé depuis : ' + document.title.split('|')[0].trim());
 
       var url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
-      window.open(url, '_blank', 'noopener');
+      var win = window.open(url, '_blank');
+      if (!win) location.href = url;   // fenêtre bloquée : on ouvre WhatsApp dans l'onglet
+      var note = form.querySelector('.wa-note');
+      if (!note) { note = document.createElement('p'); note.className = 'wa-note'; form.appendChild(note); }
+      note.textContent = 'WhatsApp s\'ouvre : appuyez sur « Envoyer » pour nous transmettre votre demande.';
     });
   });
 
-  // Date minimum = aujourd'hui
-  var today = new Date().toISOString().slice(0, 10);
-  document.querySelectorAll('input[type=date]').forEach(function (i) { i.min = today; });
 
   // Prestation présélectionnée par l'URL (?prestation=Autre%20demande)
   var pre = new URLSearchParams(location.search).get('prestation');

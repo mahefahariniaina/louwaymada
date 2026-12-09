@@ -17,7 +17,7 @@ SITE = "https://louwaymada.com"
 WHATSAPP = "261329039795"
 PHONE = "+261 32 90 397 95"
 EMAIL = "contact@louwaymada.com"   # redirigée vers le Gmail de Mahefa (Porkbun)
-HOURS = "7j/7, de 5 h à 22 h"      # TODO : confirmer les horaires
+HOURS = "7j/7 · aéroport à toute heure, sur réservation"
 # ────────────────────────────────────────────────────────────────────
 
 CAR = ('<svg class="logo-car" viewBox="0 0 120 66" aria-hidden="true">'
@@ -61,12 +61,14 @@ ROAD = ('<svg class="road" viewBox="0 0 1440 120" preserveAspectRatio="none" ari
         '<path d="M0 120 L0 92 Q720 -10 1440 70 L1440 120 Z" fill="#fff"/>'
         '<path d="M0 92 Q720 -10 1440 70" stroke="#FF9D2E" stroke-width="14" fill="none"/></svg>')
 
+SERVICES = [
+    ("location", "/location-voiture-madagascar/", "Location voiture avec chauffeur", "À Tana et dans toute l'île"),
+    ("minibus", "/location-minibus-avec-chauffeur/", "Minibus 12 places", "Familles, groupes, événements"),
+    ("aeroport", "/transfert-aeroport-ivato/", "Transfert aéroport Ivato", "Arrivées et départs, jour et nuit"),
+    ("destinations", "/destinations/", "Voyages en province", "RN2, RN4, RN7 et plus"),
+    ("entreprises", "/location-voiture-entreprise/", "Location au mois", "Entreprises et ONG"),
+]
 NAV = [
-    ("location", "/location-voiture-madagascar/", "Location voiture"),
-    ("minibus", "/location-minibus-avec-chauffeur/", "Minibus"),
-    ("entreprises", "/location-voiture-entreprise/", "Entreprises"),
-    ("aeroport", "/transfert-aeroport-ivato/", "Aéroport"),
-    ("destinations", "/destinations/", "Destinations"),
     ("tarifs", "/tarifs/", "Tarifs"),
     ("blog", "/blog/", "Blog"),
     ("contact", "/contact/", "Contact"),
@@ -94,7 +96,7 @@ def quote_form(title="Votre devis en 2 minutes", sub="Réponse rapide sur WhatsA
 </div>
 <div class="field-row">
 <div class="field"><label for="q-date">Dates ou période *</label><input id="q-date" name="periode" required placeholder="Ex. du 12 au 15 décembre"></div>
-<div class="field"><label for="q-pax">Passagers *</label><select id="q-pax" name="passagers"><option>1 à 4</option><option>5 à 8</option><option>9 à 12 (maximum)</option></select></div>
+<div class="field"><label for="q-pax">Passagers</label><select id="q-pax" name="passagers"><option>1 à 4</option><option>5 à 8</option><option>9 à 12 (maximum)</option></select></div>
 </div>
 <div class="field-row">
 <div class="field"><label for="q-nom">Votre nom *</label><input id="q-nom" name="nom" required autocomplete="name"></div>
@@ -117,9 +119,18 @@ def cta(title="Prêt à prendre la route ?", text="Dites-nous où vous allez : n
 </div></div></div></section>'''
 
 
+CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
 def header(active):
-    links = "".join(
-        f'<a href="{href}"{" aria-current=page" if key == active else ""}>{label}</a>' for key, href, label in NAV)
+    cur = lambda key: ' aria-current="page"' if key == active else ""
+    in_services = any(key == active for key, *_ in SERVICES)
+    items = "".join(
+        f'<a href="{href}"{cur(key)}><b>{label}</b><small>{sub}</small></a>' for key, href, label, sub in SERVICES)
+    links = (f'<div class="dropdown"><button type="button" class="dd-toggle{" is-active" if in_services else ""}" '
+             f'aria-expanded="false" aria-controls="dd-services">Services {CHEVRON}</button>'
+             f'<div class="dd-menu" id="dd-services">{items}</div></div>'
+             + "".join(f'<a href="{href}"{cur(key)}>{label}</a>' for key, href, label in NAV))
     return f'''<a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="/" aria-label="LouwayMada, accueil">{LOGO}</a>
@@ -174,8 +185,42 @@ BUSINESS = {
     "currenciesAccepted": "MGA, EUR",
     "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
     "areaServed": {"@type": "Country", "name": "Madagascar"},
+    "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": PHONE.replace(" ", ""),
+                     "email": EMAIL, "availableLanguage": ["fr", "mg"]},
+    "makesOffer": [
+        {"@type": "Offer", "name": "Journée avec chauffeur à Antananarivo", "price": "120000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur en province", "price": "230000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Location au mois avec chauffeur, lundi au vendredi", "price": "2400000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Location au mois avec chauffeur, 7 jours sur 7", "price": "3200000", "priceCurrency": "MGA"},
+    ],
 }
 
+
+LLMS = """# LouwayMada
+
+> LouwayMada loue un minibus 12 places climatisé avec chauffeur à Antananarivo (Madagascar), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+
+## Prix (carburant en plus, même prix de 1 à 12 passagers)
+- Journée avec chauffeur à Antananarivo (6 h – 19 h, 25 km autour) : 120 000 Ar
+- Journée avec chauffeur en province (repas et nuit du chauffeur compris) : 230 000 Ar
+- Location au mois, lundi au vendredi : 2 400 000 Ar ; 7 jours sur 7 : 3 200 000 Ar (chauffeur, assurance, entretien compris)
+- Transfert aéroport Ivato : sur devis, à toute heure sur réservation
+
+## Contact
+- WhatsApp et téléphone : {PHONE}
+- E-mail : {EMAIL}
+- Zone : Antananarivo et toutes les provinces de Madagascar
+- Langues : malgache, français ; les chauffeurs comprennent l'anglais
+
+## Pages
+- [Location voiture avec chauffeur à Madagascar]({SITE}/location-voiture-madagascar/)
+- [Minibus 12 places avec chauffeur]({SITE}/location-minibus-avec-chauffeur/)
+- [Transfert aéroport Ivato]({SITE}/transfert-aeroport-ivato/)
+- [Voyages en province]({SITE}/destinations/)
+- [Location au mois pour entreprises]({SITE}/location-voiture-entreprise/)
+- [Tarifs détaillés]({SITE}/tarifs/)
+- [Blog]({SITE}/blog/)
+"""
 
 VERSION = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
@@ -185,7 +230,7 @@ def page(meta, body):
     url = SITE + path
     graph = [BUSINESS, {"@type": "WebPage", "@id": url, "url": url, "name": meta["title"],
                         "description": meta["description"], "inLanguage": "fr",
-                        "isPartOf": {"@type": "WebSite", "name": "LouwayMada", "url": SITE + "/"}}]
+                        "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "LouwayMada", "url": SITE + "/"}}]
     if path != "/":
         crumbs = [("Accueil", "/")] + meta.get("crumbs", [(meta.get("crumb", meta["title"]), path)])
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -198,6 +243,7 @@ def page(meta, body):
             {"@type": "Question", "name": re.sub("<[^>]+>", "", q),
              "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in faqs]})
     schema = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    robots_tag = '<meta name="robots" content="noindex">' if meta.get("noindex") else f'<link rel="canonical" href="{url}">'
     return f'''<!doctype html>
 <html lang="fr">
 <head>
@@ -205,7 +251,7 @@ def page(meta, body):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{meta["title"]}</title>
 <meta name="description" content="{meta["description"]}">
-<link rel="canonical" href="{url}">
+{robots_tag}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LouwayMada">
 <meta property="og:title" content="{meta["title"]}">
@@ -244,7 +290,7 @@ CHAUFFEURS = """<section class="section" id="chauffeurs"><div class="container">
 </div>
 <div class="reasons" style="margin-top:48px">
 <div class="reason"><span class="n">01</span><div><h3>Ils connaissent la route</h3><p>Embouteillages de Tana, routes régionales, RN2, RN4, RN7 : ils savent quand partir, par où passer et où s'arrêter.</p></div></div>
-<div class="reason"><span class="n">02</span><div><h3>Ils vous comprennent</h3><p>Ils comprennent le français et l'anglais et parlent parfaitement malgache : aucune ambiguïté, que vous soyez touriste, de la diaspora ou d'ici.</p></div></div>
+<div class="reason"><span class="n">02</span><div><h3>Ils vous comprennent</h3><p>Ils parlent malgache et français, et comprennent l'anglais : aucune ambiguïté, que vous soyez touriste, de la diaspora ou d'ici.</p></div></div>
 <div class="reason"><span class="n">03</span><div><h3>Zéro alcool, zéro tabac</h3><p>Nos chauffeurs ne boivent pas et ne fument pas. Vous voyagez dans un véhicule sain, avec quelqu'un de lucide au volant.</p></div></div>
 <div class="reason"><span class="n">04</span><div><h3>Ouverts et accueillants</h3><p>Sociables, discrets et ponctuels : ils vous mettent à l'aise dès la prise en charge, en famille comme en rendez-vous d'affaires.</p></div></div>
 </div>
@@ -298,9 +344,12 @@ def load_articles(include_future):
 
 def article_page(a, others):
     path = f"/blog/{a['slug']}/"
+    live = {o["slug"] for o in others}
+    a = dict(a, content=re.sub(r'<a href="/blog/([^/"]+)/">(.*?)</a>',
+                               lambda m: m.group(0) if m.group(1) in live else m.group(2), a["content"]))
     minutes = reading_time(a["content"])
     related = "".join(
-        f'<li><a href="/blog/{o["slug"]}/">{o["h1"]}</a></li>' for o in others if o["slug"] != a["slug"])[:2000]
+        f'<li><a href="/blog/{o["slug"]}/">{o["h1"]}</a></li>' for o in [o for o in others if o["slug"] != a["slug"]][:3])
     body = f"""<section class="hero navy page-hero"><div class="container">
 <div class="breadcrumb"><a href="/">Accueil</a> › <a href="/blog/">Blog</a> › {a['category']}</div>
 <p class="kicker">{a['category']} · {date_fr(a['date'])} · {minutes} min de lecture</p>
@@ -405,7 +454,10 @@ def main():
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n',
         encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in
+                   ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"])
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\n{bots}Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "llms.txt").write_text(LLMS.format(SITE=SITE, PHONE=PHONE, EMAIL=EMAIL), encoding="utf-8")
     (ROOT / "CNAME").write_text("louwaymada.com\n", encoding="utf-8")
     print("✓ sitemap.xml, robots.txt, CNAME")
 
