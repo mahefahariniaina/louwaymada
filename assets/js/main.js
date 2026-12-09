@@ -86,9 +86,36 @@
       mail.append('_captcha', 'false');
       mail.append('page', location.href);
       if (get('email')) mail.append('_replyto', get('email'));
+
+      // Secours Web3Forms (gratuit) : utilisé si FormSubmit est en panne,
+      // ne répond pas en 10 s ou n'est pas activé. Actif dès que la clé est renseignée.
+      var WEB3FORMS_KEY = '';
+      var backupSent = false;
+      var sendBackup = function () {
+        if (!WEB3FORMS_KEY || backupSent) return;
+        backupSent = true;
+        var b = new FormData();
+        b.append('access_key', WEB3FORMS_KEY);
+        b.append('subject', 'DEMANDE CLIENT LouWay Mada – ' + (get('nom') || 'nouveau contact'));
+        b.append('from_name', 'Site LouWay Mada');
+        if (get('email')) b.append('replyto', get('email'));
+        b.append('message', text);
+        b.append('page', location.href);
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST', body: b, headers: { 'Accept': 'application/json' }, keepalive: true
+        }).catch(function () {});
+      };
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); sendBackup(); }, 10000);
       fetch('https://formsubmit.co/ajax/contact@louwaymada.com', {
-        method: 'POST', body: mail, headers: { 'Accept': 'application/json' }, keepalive: true
-      }).catch(function () {});
+        method: 'POST', body: mail, headers: { 'Accept': 'application/json' }, keepalive: true,
+        signal: ctl ? ctl.signal : undefined
+      }).then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearTimeout(timer);
+          if (!j || String(j.success) !== 'true') sendBackup();
+        })
+        .catch(function () { clearTimeout(timer); sendBackup(); });
 
       // 2) Alerte WhatsApp automatique sur le téléphone du gérant (CallMeBot, gratuit).
       //    Active dès que CALLMEBOT_KEY est renseignée.
@@ -102,7 +129,10 @@
       // 3) Le client peut aussi nous écrire directement sur WhatsApp.
       var url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
       var win = window.open(url, '_blank');
-      if (!win) location.href = url;   // fenêtre bloquée : on ouvre WhatsApp dans l'onglet
+      if (!win) {                      // fenêtre bloquée : on ouvre WhatsApp dans l'onglet,
+        sendBackup();                  // mais on envoie d'abord le secours (la page va changer)
+        location.href = url;
+      }
       var note = form.querySelector('.wa-note');
       if (!note) { note = document.createElement('p'); note.className = 'wa-note'; form.appendChild(note); }
       note.textContent = 'WhatsApp s\'ouvre : appuyez sur « Envoyer » pour nous transmettre votre demande.';
