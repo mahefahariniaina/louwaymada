@@ -261,6 +261,9 @@ LLMS = """# LouWay Mada
 VERSION = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
 
+GA_ID = "G-RSN8RBYYT9"  # Google Analytics 4 (propriété LouWay Mada)
+
+
 def page(meta, body):
     path = meta["path"]
     url = SITE + path
@@ -312,6 +315,8 @@ def page(meta, body):
 <link rel="stylesheet" href="/assets/css/brand.css?v={VERSION}">
 <link rel="stylesheet" href="/assets/css/style.css?v={VERSION}">
 <script type="application/ld+json">{schema}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 </head>
 <body>
 {header(meta.get("nav", ""))}
