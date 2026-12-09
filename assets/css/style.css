@@ -475,3 +475,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .hero-stats li:first-child{grid-column:span 2}
   .trust-bar .container{justify-content:flex-start;flex-direction:column;gap:12px}
 }
+
+/* Bandeau cookies */
+.cookie-bar{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;background:var(--white);color:var(--navy);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 50px rgba(10,26,63,.18);padding:18px 22px}
+.cookie-bar[hidden]{display:none}
+.cookie-bar p{margin:0;flex:1 1 300px;font-size:15px;line-height:1.5}
+.cookie-actions{display:flex;gap:10px;flex:0 0 auto}
+.cookie-actions .btn{min-height:44px;padding:0 20px;font-size:15px}
+.cookie-reopen{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

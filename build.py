@@ -200,7 +200,7 @@ def footer():
 <li>Antananarivo, Madagascar</li></ul></div>
 </div>
 <p class="footer-trust">{icon("shield")} Entreprise déclarée à Madagascar (NIF et STAT) · Véhicule et passagers assurés</p>
-<div class="footer-bottom"><span>© {year} LouWay Mada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a></span><span>Location de voiture avec chauffeur à Madagascar</span></div>
+<div class="footer-bottom"><span>© {year} LouWay Mada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a> · <button type="button" class="cookie-reopen" data-cookie-reopen>Cookies</button></span><span>Location de voiture avec chauffeur à Madagascar</span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">{icon("chat")}</a>'''
 
@@ -315,8 +315,8 @@ def page(meta, body):
 <link rel="stylesheet" href="/assets/css/brand.css?v={VERSION}">
 <link rel="stylesheet" href="/assets/css/style.css?v={VERSION}">
 <script type="application/ld+json">{schema}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}var lwc=null;try{{lwc=localStorage.getItem('lw-consent');}}catch(e){{}}gtag('consent','default',{{analytics_storage:lwc==='granted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});gtag('js',new Date());gtag('config','{GA_ID}');</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
 </head>
 <body>
 {header(meta.get("nav", ""))}

@@ -129,3 +129,37 @@
     });
   });
 })();
+
+// Bandeau cookies : Google Analytics ne mesure qu'après « Accepter » (Consent Mode v2)
+(function () {
+  var KEY = 'lw-consent';
+  var get = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  var set = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  var bar;
+  function choose(v) {
+    set(v);
+    if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: v });
+    if (bar) bar.hidden = true;
+  }
+  function show() {
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'cookie-bar';
+      bar.setAttribute('role', 'dialog');
+      bar.setAttribute('aria-label', 'Cookies');
+      bar.innerHTML = '<p>Nous utilisons des cookies de mesure d’audience (Google Analytics) pour savoir quelles pages vous sont utiles. Aucune publicité. <a href="/mentions-legales/">En savoir plus</a></p>' +
+        '<div class="cookie-actions"><button type="button" class="btn btn-outline" data-v="denied">Refuser</button>' +
+        '<button type="button" class="btn btn-primary" data-v="granted">Accepter</button></div>';
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-v]');
+        if (b) choose(b.getAttribute('data-v'));
+      });
+      document.body.appendChild(bar);
+    }
+    bar.hidden = false;
+  }
+  if (!get()) show();
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cookie-reopen]')) { e.preventDefault(); show(); }
+  });
+})();
