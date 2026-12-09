@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Générateur du site LouwayMada.
+"""Générateur du site LouWay Mada.
 
 Les pages sont écrites dans _pages/*.html (contenu seulement).
 La première ligne de chaque page contient ses métadonnées :
@@ -20,13 +20,10 @@ EMAIL = "contact@louwaymada.com"   # redirigée vers le Gmail de Mahefa (Porkbun
 HOURS = "7j/7 · aéroport à toute heure, sur réservation"
 # ────────────────────────────────────────────────────────────────────
 
-CAR = ('<svg class="logo-car" viewBox="0 0 120 66" aria-hidden="true">'
-       '<path d="M6 63 Q56 47 118 45 Q64 53 24 66 Z" fill="#FF9D2E"/>'
-       '<path d="M10 46 Q8 35 17 31 L31 27 Q42 11 58 10 L74 10 Q87 10 95 22 L104 28 Q113 31 113 41 L113 46 Q113 50 109 50 L14 50 Q10 50 10 46 Z" fill="#1261F3"/>'
-       '<path d="M43 26 Q49 15 59 14 L62 14 L62 26 Z M67 14 L74 14 Q83 15 89 26 L67 26 Z" fill="#fff"/>'
-       '<circle cx="34" cy="49" r="9" fill="#1261F3" stroke="#fff" stroke-width="4"/>'
-       '<circle cx="89" cy="49" r="9" fill="#1261F3" stroke="#fff" stroke-width="4"/></svg>')
-LOGO = CAR + '<span class="logo-name">Louway<span>Mada</span></span>'
+LOGO = ('<img class="logo-img" src="/assets/img/logo/logo-horizontal-couleur.svg" '
+        'width="170" height="44" alt="LouWay Mada">')
+LOGO_NEG = ('<img class="logo-img" src="/assets/img/logo/logo-horizontal-negatif.svg" '
+            'width="200" height="52" alt="LouWay Mada" loading="lazy">')
 
 
 ICONS = {
@@ -133,7 +130,7 @@ def header(active):
              + "".join(f'<a href="{href}"{cur(key)}>{label}</a>' for key, href, label in NAV))
     return f'''<a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header"><div class="container header-inner">
-<a class="brand" href="/" aria-label="LouwayMada, accueil">{LOGO}</a>
+<a class="brand" href="/" aria-label="LouWay Mada, accueil">{LOGO}</a>
 <nav class="nav" id="nav" aria-label="Menu principal">{links}
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icon("chat")} WhatsApp</a></nav>
 <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">{icon("menu")}</button>
@@ -144,7 +141,7 @@ def footer():
     year = datetime.date.today().year
     return f'''<footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div class="footer-brand"><p class="brand">{LOGO}</p>
+<div class="footer-brand"><p class="brand">{LOGO_NEG}</p>
 <p>Location de voiture avec chauffeur à Madagascar. Antananarivo et toutes les provinces.<br><b style="color:#fff">Madagascar, en toute confiance.</b></p></div>
 <div><h3>Nos services</h3><ul>
 <li><a href="/location-voiture-madagascar/">Location voiture Madagascar</a></li>
@@ -152,7 +149,7 @@ def footer():
 <li><a href="/transfert-aeroport-ivato/">Transfert aéroport Ivato</a></li>
 <li><a href="/location-voiture-entreprise/">Location au mois entreprises</a></li>
 <li><a href="/destinations/">Voyages en province</a></li></ul></div>
-<div><h3>LouwayMada</h3><ul>
+<div><h3>LouWay Mada</h3><ul>
 <li><a href="/tarifs/">Tarifs</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/a-propos/">À propos</a></li>
@@ -165,7 +162,7 @@ def footer():
 <li>Antananarivo, Madagascar</li></ul></div>
 </div>
 <p class="footer-trust">{icon("shield")} Entreprise déclarée à Madagascar (NIF et STAT) · Véhicule et passagers assurés</p>
-<div class="footer-bottom"><span>© {year} LouwayMada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a></span><span>Location de voiture avec chauffeur à Madagascar</span></div>
+<div class="footer-bottom"><span>© {year} LouWay Mada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a></span><span>Location de voiture avec chauffeur à Madagascar</span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">{icon("chat")}</a>'''
 
@@ -173,10 +170,10 @@ def footer():
 BUSINESS = {
     "@type": "AutoRental",
     "@id": SITE + "/#business",
-    "name": "LouwayMada",
+    "name": "LouWay Mada",
     "url": SITE + "/",
-    "logo": SITE + "/assets/img/favicon-512.png",
-    "image": SITE + "/assets/img/favicon-512.png",
+    "logo": SITE + "/assets/img/icon-512.png",
+    "image": SITE + "/assets/img/og-image.png",
     "description": "Location de voiture et de minibus 12 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
     "slogan": "Madagascar, en toute confiance",
     "telephone": PHONE.replace(" ", ""),
@@ -196,9 +193,9 @@ BUSINESS = {
 }
 
 
-LLMS = """# LouwayMada
+LLMS = """# LouWay Mada
 
-> LouwayMada loue un minibus 12 places climatisé avec chauffeur à Antananarivo (Madagascar), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+> LouWay Mada loue un minibus 12 places climatisé avec chauffeur à Antananarivo (Madagascar), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
 ## Prix (carburant en plus, même prix de 1 à 12 passagers)
 - Journée avec chauffeur à Antananarivo (6 h – 19 h, 25 km autour) : 120 000 Ar
@@ -230,7 +227,7 @@ def page(meta, body):
     url = SITE + path
     graph = [BUSINESS, {"@type": "WebPage", "@id": url, "url": url, "name": meta["title"],
                         "description": meta["description"], "inLanguage": "fr",
-                        "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "LouwayMada", "url": SITE + "/"}}]
+                        "isPartOf": {"@type": "WebSite", "@id": SITE + "/#website", "name": "LouWay Mada", "url": SITE + "/"}}]
     if path != "/":
         crumbs = [("Accueil", "/")] + meta.get("crumbs", [(meta.get("crumb", meta["title"]), path)])
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -253,18 +250,26 @@ def page(meta, body):
 <meta name="description" content="{meta["description"]}">
 {robots_tag}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="LouwayMada">
+<meta property="og:site_name" content="LouWay Mada">
 <meta property="og:title" content="{meta["title"]}">
 <meta property="og:description" content="{meta["description"]}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="{SITE}/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LouWay Mada, location de véhicules avec chauffeur à Madagascar">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1261F3">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
-<link rel="icon" type="image/png" sizes="512x512" href="/assets/img/favicon-512.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/brand.css?v={VERSION}">
 <link rel="stylesheet" href="/assets/css/style.css?v={VERSION}">
 <script type="application/ld+json">{schema}</script>
 </head>
@@ -377,8 +382,8 @@ def article_page(a, others):
             "crumbs": [("Blog", "/blog/"), (a["h1"], path)],
             "extra": [{"@type": "BlogPosting", "headline": a["h1"], "description": a["description"],
                        "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "fr",
-                       "mainEntityOfPage": SITE + path, "image": SITE + "/assets/img/favicon-512.png",
-                       "author": {"@type": "Organization", "name": "LouwayMada", "url": SITE + "/"},
+                       "mainEntityOfPage": SITE + path, "image": SITE + "/assets/img/og-image.png",
+                       "author": {"@type": "Organization", "name": "LouWay Mada", "url": SITE + "/"},
                        "publisher": {"@id": SITE + "/#business"}}]}
     return path, page(meta, render(body))
 
@@ -397,7 +402,7 @@ def blog_index(arts):
 <div class="breadcrumb"><a href="/">Accueil</a> › Blog</div>
 <p class="kicker">Le carnet de route</p>
 <h1>Actualités, aventures et conseils de route</h1>
-<p class="lead">Les nouvelles de LouwayMada, les récits de nos trajets sur les routes de Madagascar et nos conseils pratiques : prix, itinéraires, temps de trajet.</p>
+<p class="lead">Les nouvelles de LouWay Mada, les récits de nos trajets sur les routes de Madagascar et nos conseils pratiques : prix, itinéraires, temps de trajet.</p>
 </div>{{{{ROAD}}}}</section>
 <section class="section"><div class="container"><div class="post-list">
 <div class="blog-filters" role="group" aria-label="Filtrer par rubrique">
@@ -410,8 +415,8 @@ def blog_index(arts):
 <p class="lead blog-empty" hidden>Rien ici pour l'instant : les récits de nos premiers trajets arrivent bientôt.</p>
 </div></div></section>
 {{{{CTA}}}}"""
-    meta = {"path": "/blog/", "title": "Blog : voyager à Madagascar avec chauffeur | LouwayMada",
-            "description": "Prix de location, itinéraires, temps de trajet et récits de voyage : les conseils de LouwayMada pour circuler à Madagascar.",
+    meta = {"path": "/blog/", "title": "Blog : voyager à Madagascar avec chauffeur | LouWay Mada",
+            "description": "Prix de location, itinéraires, temps de trajet et récits de voyage : les conseils de LouWay Mada pour circuler à Madagascar.",
             "nav": "blog", "crumb": "Blog"}
     return page(meta, render(body))
 

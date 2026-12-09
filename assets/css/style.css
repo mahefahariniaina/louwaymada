@@ -1,16 +1,17 @@
-/* LouwayMada — feuille de style principale (charte v1) */
+/* LouWay Mada — feuille de style principale (charte v1) */
 :root{
-  --blue:#1261F3;--blue-dark:#0A4BC4;--orange:#FF9D2E;--navy:#0B1F3A;--grey:#5B6B80;
-  --bg:#F5F7FB;--pale:#E8F0FE;--white:#fff;--line:#E2E7EF;--wa:#0F8A47;--wa-dark:#0B6E38;
-  --radius:16px;--shadow:0 10px 30px rgba(11,31,58,.08);
-  --title:"Nunito",system-ui,sans-serif;--text:"Inter",system-ui,sans-serif;
+  /* valeurs tirées de brand.css (kit de marque LouWay Mada v1) */
+  --blue:var(--lw-bleu);--blue-dark:var(--lw-bleu-fonce);--orange:var(--lw-orange);--navy:var(--lw-nuit);--grey:var(--lw-gris);
+  --bg:var(--lw-sable);--pale:var(--lw-bleu-pale);--white:#fff;--line:#E2E7EF;--wa:var(--lw-whatsapp);--wa-dark:var(--lw-whatsapp-hover);
+  --radius:var(--lw-radius);--shadow:var(--lw-shadow);
+  --title:var(--lw-font-titre);--text:var(--lw-font-texte);
 }
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--white);color:var(--navy);font:400 17px/1.65 var(--text);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--blue)}
-h1,h2,h3{font-family:var(--title);font-weight:900;line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--title);font-weight:800;line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em}
 h1{font-size:clamp(36px,5.4vw,60px)}
 h2{font-size:clamp(28px,3.6vw,42px)}
 h3{font-size:21px;font-weight:800}
@@ -38,9 +39,7 @@ p{margin:0 0 1em}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin:0}
-.logo-car{height:40px;width:auto;flex:none}
-.logo-name{font:900 30px/1 var(--title);color:var(--blue);letter-spacing:-.5px}
-.logo-name span{color:var(--orange)}
+.logo-img{display:block;height:44px;width:auto}
 .nav{display:flex;align-items:center;gap:26px}
 .nav a{color:var(--navy);text-decoration:none;font-weight:500;font-size:15px}
 .nav a:hover,.nav a[aria-current=page]{color:var(--blue)}
@@ -96,14 +95,14 @@ p{margin:0 0 1em}
 
 /* Étapes */
 .step{position:relative;padding-top:34px}
-.step .num{position:absolute;top:-22px;left:28px;width:48px;height:48px;border-radius:50%;background:var(--orange);color:var(--navy);font:900 22px/48px var(--title);text-align:center;box-shadow:0 0 0 6px #fff}
+.step .num{position:absolute;top:-22px;left:28px;width:48px;height:48px;border-radius:50%;background:var(--orange);color:var(--navy);font:800 22px/48px var(--title);text-align:center;box-shadow:0 0 0 6px #fff}
 .section.alt .step .num{box-shadow:0 0 0 6px var(--bg)}
 
 /* Offres */
 .offer{display:flex;flex-direction:column;position:relative}
 .offer.featured{border:2px solid var(--blue)}
 .offer .badge{position:absolute;top:-13px;right:22px;background:var(--orange);color:var(--navy);font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px}
-.price{font:900 34px/1.1 var(--title);color:var(--blue);margin:6px 0 2px}
+.price{font:800 34px/1.1 var(--title);color:var(--blue);margin:6px 0 2px}
 .price small{font:400 15px var(--text);color:var(--grey)}
 .checks{list-style:none;padding:0;margin:18px 0 24px;flex:1}
 .checks li{position:relative;padding:5px 0 5px 30px;color:var(--navy)}
@@ -120,7 +119,7 @@ p{margin:0 0 1em}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 28px}
 .spec{background:var(--bg);border-radius:12px;padding:14px 16px}
-.spec b{display:block;font:900 22px var(--title);color:var(--blue)}
+.spec b{display:block;font:800 22px var(--title);color:var(--blue)}
 .spec small{color:var(--grey);font-size:14px}
 
 /* Destinations */
@@ -167,10 +166,7 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 .site-footer{background:var(--navy);color:rgba(255,255,255,.78);padding:72px 0 28px;font-size:15px;margin-top:88px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 .footer-brand .brand{margin-bottom:16px}
-.footer-brand .logo-name{color:#fff}
-.footer-brand .logo-car path:nth-child(2),.footer-brand .logo-car circle{fill:#fff}
-.footer-brand .logo-car circle{stroke:var(--navy)}
-.footer-brand .logo-car path:nth-child(3){fill:var(--navy)}
+.footer-brand .logo-img{height:52px}
 .site-footer h3{color:#fff;font-size:17px;margin-bottom:14px}
 .site-footer ul{list-style:none;padding:0;margin:0}
 .site-footer li{margin-bottom:9px}
@@ -205,7 +201,7 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 
 .reasons{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
 .reason{display:grid;grid-template-columns:56px 1fr;gap:4px;padding:26px 0;border-top:1px solid var(--line)}
-.reason .n{font:900 26px/1.2 var(--title);color:var(--orange)}
+.reason .n{font:800 26px/1.2 var(--title);color:var(--blue)}
 .reason h3{margin:0 0 6px}
 .reason p{margin:0;color:var(--grey)}
 
@@ -247,7 +243,7 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
   .site-footer{padding-bottom:90px}
   .cta{padding:48px 22px;border-radius:22px}
   .quote{padding:22px}
-  .logo-car{height:32px} .logo-name{font-size:24px}
+  .logo-img{height:37px}
   .hero-ctas .btn{width:100%}
 }
 
@@ -327,7 +323,7 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
   .dd-menu a{padding:9px 12px;border-bottom:0}
 }
 
-.driver-path .big{display:block;font:900 40px/1 var(--title);color:var(--blue);margin-bottom:14px}
+.driver-path .big{display:block;font:800 40px/1 var(--title);color:var(--blue);margin-bottom:14px}
 .driver-path h3{margin:0 0 8px}
 
 /* Garanties (NIF/STAT, assurance) */
@@ -352,7 +348,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* Carte véhicule (en attendant les photos) */
 .vehicle-card{min-height:320px;border-radius:var(--radius);background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:32px}
 .vehicle-card svg{width:56px;height:56px;color:var(--orange);margin-bottom:auto}
-.vehicle-card b{font:900 28px/1.2 var(--title)}
+.vehicle-card b{font:800 28px/1.2 var(--title)}
 .vehicle-card span{color:rgba(255,255,255,.75)}
 .vehicle-card a{color:var(--orange);font-weight:600;text-decoration:none;margin-top:8px}
 .wa-note{font-size:14px;color:var(--grey);text-align:center;margin:10px 0 0}

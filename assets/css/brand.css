@@ -1,0 +1,73 @@
+/* =========================================================
+   LouWay Mada — tokens de marque (v1 · 09/12/2026)
+   À importer en premier dans la feuille de style du site.
+   Polices : charger Outfit (600, 700, 800) et Inter (400, 500, 600)
+   depuis Google Fonts — voir README-dev.md.
+   ========================================================= */
+:root{
+  /* --- Couleurs principales --- */
+  --lw-nuit:        #0A1A3F; /* textes, fonds sombres, asphalte du W */
+  --lw-bleu:        #1261F3; /* couleur de marque : « Mada », boutons, liens */
+  --lw-orange:      #FF9D2E; /* ligne de route, repère, accents (jamais pour du texte sur fond clair) */
+  --lw-sable:       #F7F2EA; /* fonds clairs, sections alternées */
+  --lw-blanc:       #FFFFFF;
+
+  /* --- Couleurs secondaires --- */
+  --lw-bleu-fonce:  #0A4BC4; /* survol des boutons bleus */
+  --lw-bleu-clair:  #7FA8FF; /* « Mada » et liens sur fond nuit */
+  --lw-bleu-pale:   #E8F0FE; /* fonds d'icônes, focus */
+  --lw-route:       #24345F; /* asphalte du W sur fond nuit */
+  --lw-gris:        #5B6478; /* textes secondaires */
+  --lw-ligne:       #E5DCCB; /* bordures, séparateurs sur sable */
+  --lw-sable-fonce: #ECE7DE; /* fond de page autour des cartes */
+  --lw-whatsapp:    #0B6E38; /* bouton WhatsApp (contraste AA avec le blanc) */
+  --lw-whatsapp-hover:#095C2F;
+
+  /* --- Typographie --- */
+  --lw-font-titre: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lw-font-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lw-h1: clamp(36px, 5.4vw, 60px);
+  --lw-h2: clamp(28px, 3.6vw, 42px);
+  --lw-h3: 22px;
+  --lw-body: 17px;
+  --lw-small: 14px;
+  --lw-label: 13px;
+
+  /* --- Formes --- */
+  --lw-radius-s: 10px;
+  --lw-radius:   16px;
+  --lw-radius-l: 24px;
+  --lw-shadow:   0 10px 30px rgba(10, 26, 63, .08);
+  --lw-shadow-l: 0 24px 60px rgba(10, 26, 63, .18);
+
+  /* --- Élément graphique : la route pointillée --- */
+  --lw-dash: repeating-linear-gradient(90deg, var(--lw-orange) 0 14px, transparent 14px 24px);
+}
+
+/* ---------- Base ---------- */
+body{font:400 var(--lw-body)/1.65 var(--lw-font-texte);color:var(--lw-nuit)}
+h1,h2,h3{font-family:var(--lw-font-titre);color:inherit;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:var(--lw-h1);font-weight:800;line-height:1.05}
+h2{font-size:var(--lw-h2);font-weight:800;line-height:1.1}
+h3{font-size:var(--lw-h3);font-weight:700;line-height:1.25}
+a{color:var(--lw-bleu)}
+.lw-label{font:600 var(--lw-label)/1 var(--lw-font-texte);letter-spacing:.12em;text-transform:uppercase;color:var(--lw-bleu)}
+.lw-on-dark{background:var(--lw-nuit);color:var(--lw-blanc)}
+.lw-on-dark a{color:var(--lw-bleu-clair)}
+
+/* ---------- Boutons ---------- */
+.lw-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 24px;border:0;border-radius:12px;font:600 16px/1.2 var(--lw-font-texte);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.lw-btn:focus-visible{outline:3px solid var(--lw-bleu-pale);outline-offset:2px}
+.lw-btn-primary{background:var(--lw-bleu);color:var(--lw-blanc)}
+.lw-btn-primary:hover{background:var(--lw-bleu-fonce)}
+.lw-btn-accent{background:var(--lw-orange);color:var(--lw-nuit)}
+.lw-btn-whatsapp{background:var(--lw-whatsapp);color:var(--lw-blanc)}
+.lw-btn-whatsapp:hover{background:var(--lw-whatsapp-hover)}
+.lw-btn-outline{background:transparent;color:var(--lw-bleu);box-shadow:inset 0 0 0 2px var(--lw-bleu)}
+
+/* ---------- Séparateur « route » ---------- */
+.lw-road{height:4px;border:0;border-radius:2px;background:var(--lw-dash)}
+@media (prefers-reduced-motion:no-preference){
+  .lw-road.is-moving{background-size:24px 4px;animation:lw-roule 1s linear infinite}
+}
+@keyframes lw-roule{to{background-position:24px 0}}

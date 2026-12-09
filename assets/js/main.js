@@ -1,4 +1,4 @@
-// LouwayMada — menu mobile + formulaires de devis envoyés sur WhatsApp
+// LouWay Mada — menu mobile + formulaires de devis envoyés sur WhatsApp
 (function () {
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
@@ -47,7 +47,7 @@
         return el && el.value ? el.value.trim() : '';
       };
 
-      var lines = ['*DEMANDE CLIENT – LouwayMada*', ''];
+      var lines = ['*DEMANDE CLIENT – LouWay Mada*', ''];
       if (get('service')) lines.push('• Prestation : ' + get('service'));
       if (get('depart')) lines.push('• Départ : ' + get('depart'));
       if (get('destination')) lines.push('• Destination : ' + get('destination'));
