@@ -20,8 +20,10 @@ EMAIL = "contact@louwaymada.com"   # redirigée vers le Gmail de Mahefa (Porkbun
 HOURS = "7j/7 · aéroport à toute heure, sur réservation"
 # ────────────────────────────────────────────────────────────────────
 
-LOGO = ('<img class="logo-img" src="/assets/img/logo/logo-horizontal-couleur.svg" '
-        'width="170" height="44" alt="LouWay Mada">')
+LOGO = ('<img class="logo-img logo-col" src="/assets/img/logo/logo-horizontal-couleur.svg" '
+        'width="170" height="44" alt="LouWay Mada">'
+        '<img class="logo-img logo-neg" src="/assets/img/logo/logo-horizontal-negatif.svg" '
+        'width="170" height="44" alt="" aria-hidden="true">')
 LOGO_NEG = ('<img class="logo-img" src="/assets/img/logo/logo-horizontal-negatif.svg" '
             'width="200" height="52" alt="LouWay Mada" loading="lazy">')
 
@@ -55,9 +57,40 @@ def icon(name):
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + '</svg>')
 
 
-ROAD = ('<svg class="road" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">'
-        '<path d="M0 120 L0 92 Q720 -10 1440 70 L1440 120 Z" fill="#fff"/>'
-        '<path d="M0 92 Q720 -10 1440 70" stroke="#FF9D2E" stroke-width="14" fill="none"/></svg>')
+ROAD = ('<svg class="road" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">'
+        '<path d="M-20 62 C 300 8, 640 78, 980 40 S 1360 18, 1460 34" fill="none" stroke="#FF9D2E" '
+        'stroke-width="5" stroke-linecap="round" stroke-dasharray="20 14" vector-effect="non-scaling-stroke"/></svg>')
+
+
+def unsplash(pid, w):
+    return f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70"
+
+
+def img_tag(pid, alt="", cls="", sizes="100vw", eager=False):
+    srcset = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (640, 960, 1400, 2000))
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="{unsplash(pid, 1400)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load}>'
+
+
+# Photos de paysages (Unsplash, licence libre) — à remplacer par nos propres photos au fil du temps
+PHOTOS = {
+    "baobabs": "1570742544137-3a469196c32b",      # allée des Baobabs, lumière dorée
+    "baobabs-route": "1781428269454-b1e740749fd1", # route bordée de baobabs avec un véhicule
+    "baobabs-groupe": "1659944984855-776187144baf",
+    "morondava": "1558694440-03ade9215d7b",
+    "rn7": "1723541605872-74c66b6d99ab",           # route et massif rocheux
+    "isalo": "1539186030936-9ea82f3f4ca4",
+    "andasibe": "1656163157905-ac6ffdb30a1f",      # lémurien en forêt
+    "antsirabe": "1707772775063-a6a33b61f561",     # pousse-pousse
+    "ampefy": "1649187642473-6de7d8ed472c",        # lac et montagnes
+    "majunga": "1714978382993-0b74eb01d2d9",
+    "est": "1677667495307-10e01bd9530f",           # palmiers, côte Est
+    "tana": "1624272909636-4995421e37e7",          # Antananarivo
+    "tana-route": "1652020706058-223a55175214",
+    "coucher": "1585335740623-f7a1f0c446eb",
+}
+
 
 SERVICES = [
     ("location", "/location-voiture-madagascar/", "Location voiture avec chauffeur", "À Tana et dans toute l'île"),
@@ -109,6 +142,8 @@ def quote_form(title="Votre devis en 2 minutes", sub="Réponse rapide sur WhatsA
 
 def cta(title="Prêt à prendre la route ?", text="Dites-nous où vous allez : nous vous répondons avec un prix clair, qui dit tout ce qui est inclus."):
     return f'''<section class="section"><div class="container"><div class="cta">
+{img_tag(PHOTOS["coucher"], sizes="(max-width:1240px) 100vw, 1240px")}
+<span class="label">Réservation</span>
 <h2>{title}</h2>
 <p>{text}</p>
 <div class="hero-ctas">
@@ -141,9 +176,11 @@ def header(active):
 def footer():
     year = datetime.date.today().year
     return f'''<footer class="site-footer"><div class="container">
+<div class="footer-top"><p>Madagascar, en toute confiance.</p>
+<a class="btn btn-orange" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icon("chat")} Demander un devis</a></div>
 <div class="footer-grid">
 <div class="footer-brand"><p class="brand">{LOGO_NEG}</p>
-<p>Location de voiture avec chauffeur à Madagascar. Antananarivo et toutes les provinces.<br><b style="color:#fff">Madagascar, en toute confiance.</b></p></div>
+<p>Location de voiture avec chauffeur à Madagascar. Antananarivo et toutes les provinces.</p></div>
 <div><h3>Nos services</h3><ul>
 <li><a href="/location-voiture-madagascar/">Location voiture Madagascar</a></li>
 <li><a href="/location-minibus-avec-chauffeur/">Minibus 12 places avec chauffeur</a></li>
@@ -261,12 +298,13 @@ def page(meta, body):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="LouWay Mada, location de véhicules avec chauffeur à Madagascar">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1261F3">
+<meta name="theme-color" content="#0A1A3F">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -295,10 +333,10 @@ CHAUFFEURS = """<section class="section" id="chauffeurs"><div class="container">
 <div class="card driver-path"><span class="big">7 ans et +</span><h3>Sur les routes nationales, en taxi-brousse</h3><p>Plus de 7 ans sur les grandes lignes nationales : ils connaissent les routes, les étapes, les passages difficiles et les bons arrêts.</p></div>
 </div>
 <div class="reasons" style="margin-top:48px">
-<div class="reason"><span class="n">01</span><div><h3>Ils connaissent la route</h3><p>Embouteillages de Tana, routes régionales, RN2, RN4, RN7 : ils savent quand partir, par où passer et où s'arrêter.</p></div></div>
-<div class="reason"><span class="n">02</span><div><h3>Ils vous comprennent</h3><p>Ils parlent malgache et français, et comprennent l'anglais : aucune ambiguïté, que vous soyez touriste, de la diaspora ou d'ici.</p></div></div>
-<div class="reason"><span class="n">03</span><div><h3>Zéro alcool, zéro tabac</h3><p>Nos chauffeurs ne boivent pas et ne fument pas. Vous voyagez dans un véhicule sain, avec quelqu'un de lucide au volant.</p></div></div>
-<div class="reason"><span class="n">04</span><div><h3>Ouverts et accueillants</h3><p>Sociables, discrets et ponctuels : ils vous mettent à l'aise dès la prise en charge, en famille comme en rendez-vous d'affaires.</p></div></div>
+<div class="reason"><span class="n">{{ICON:route}}</span><div><h3>Ils connaissent la route</h3><p>Embouteillages de Tana, routes régionales, RN2, RN4, RN7 : ils savent quand partir, par où passer et où s'arrêter.</p></div></div>
+<div class="reason"><span class="n">{{ICON:chat}}</span><div><h3>Ils vous comprennent</h3><p>Ils parlent malgache et français, et comprennent l'anglais : aucune ambiguïté, que vous soyez touriste, de la diaspora ou d'ici.</p></div></div>
+<div class="reason"><span class="n">{{ICON:shield}}</span><div><h3>Zéro alcool, zéro tabac</h3><p>Nos chauffeurs ne boivent pas et ne fument pas. Vous voyagez dans un véhicule sain, avec quelqu'un de lucide au volant.</p></div></div>
+<div class="reason"><span class="n">{{ICON:heart}}</span><div><h3>Ouverts et accueillants</h3><p>Sociables, discrets et ponctuels : ils vous mettent à l'aise dès la prise en charge, en famille comme en rendez-vous d'affaires.</p></div></div>
 </div>
 </div></section>"""
 
@@ -308,6 +346,9 @@ def render(body):
     body = body.replace("{{ROAD}}", ROAD)
     body = body.replace("{{CTA}}", cta())
     body = body.replace("{{CHAUFFEURS}}", CHAUFFEURS)
+    body = re.sub(r"\{\{HERO:([\w-]+)\}\}", lambda m: img_tag(PHOTOS[m.group(1)], cls="hero-bg", eager=True), body)
+    body = re.sub(r"\{\{IMG:([\w-]+)\|([^|}]*)\|?([^}]*)\}\}",
+                  lambda m: img_tag(PHOTOS[m.group(1)], alt=m.group(2), sizes=m.group(3) or "(max-width:960px) 100vw, 50vw"), body)
     body = re.sub(r"\{\{ICON:(\w+)\}\}", lambda m: icon(m.group(1)), body)
     return (body.replace("{{WA}}", WHATSAPP).replace("{{PHONE}}", PHONE)
                 .replace("{{PHONE_TEL}}", PHONE.replace(" ", "")).replace("{{EMAIL}}", EMAIL)

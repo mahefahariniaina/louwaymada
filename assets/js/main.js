@@ -1,5 +1,13 @@
 // LouWay Mada — menu mobile + formulaires de devis envoyés sur WhatsApp
 (function () {
+  // En-tête transparent sur le héros, blanc dès qu'on fait défiler la page
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-solid', window.scrollY > 24); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
   if (toggle && nav) {
