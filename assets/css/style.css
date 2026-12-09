@@ -17,7 +17,7 @@ h2{font-size:clamp(28px,3.6vw,42px)}
 h3{font-size:21px;font-weight:800}
 p{margin:0 0 1em}
 .container{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
-.label{display:inline-block;font:500 13px/1 var(--text);letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.label{display:inline-block;font:600 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
 .lead{font-size:19px;color:var(--grey);max-width:680px}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 .section{padding:88px 0}
@@ -30,7 +30,7 @@ p{margin:0 0 1em}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-dark)}
 .btn-orange{background:var(--orange);color:var(--navy)}.btn-orange:hover{box-shadow:0 8px 20px rgba(255,157,46,.4)}
-.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:var(--wa-dark)}
+.btn-wa{background:var(--blue);color:#fff}.btn-wa:hover{background:var(--blue-dark)}
 .btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.btn-ghost:hover{box-shadow:inset 0 0 0 2px #fff}
 .btn-outline{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
 .btn svg{width:20px;height:20px;flex:none}
@@ -86,7 +86,7 @@ p{margin:0 0 1em}
 /* Grilles et cartes */
 .grid{display:grid;gap:22px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 2px 0 rgba(11,31,58,.02)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 2px 0 rgba(10,26,63,.02)}
 .section.alt .card{border-color:transparent;box-shadow:var(--shadow)}
 .card p:last-child{margin-bottom:0}
 .card .ico{width:54px;height:54px;border-radius:14px;background:var(--pale);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
@@ -123,12 +123,12 @@ p{margin:0 0 1em}
 .spec small{color:var(--grey);font-size:14px}
 
 /* Destinations */
-.dest{position:relative;border-radius:var(--radius);overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;text-decoration:none;background:linear-gradient(160deg,#2C7BF5,#0B1F3A)}
-.dest:nth-child(2){background:linear-gradient(160deg,#1E9E6A,#0B3A2C)}
-.dest:nth-child(3){background:linear-gradient(160deg,#FF9D2E,#9A3D0B)}
-.dest:nth-child(4){background:linear-gradient(160deg,#16A3B8,#0B2F3A)}
-.dest:nth-child(5){background:linear-gradient(160deg,#6C63FF,#1B1749)}
-.dest:nth-child(6){background:linear-gradient(160deg,#D9573B,#3A1209)}
+.dest{position:relative;border-radius:var(--radius);overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;text-decoration:none;background:linear-gradient(160deg,var(--blue-dark),var(--navy))}
+.dest:nth-child(2){background:linear-gradient(160deg,var(--blue),var(--navy))}
+.dest:nth-child(3){background:linear-gradient(160deg,#24345F,var(--navy))}
+.dest:nth-child(4){background:linear-gradient(160deg,var(--blue-dark),var(--navy))}
+.dest:nth-child(5){background:linear-gradient(160deg,#24345F,var(--navy))}
+.dest:nth-child(6){background:linear-gradient(160deg,var(--blue),var(--navy))}
 .dest h3{margin:0 0 4px;font-size:23px}
 .dest p{margin:0;font-size:15px;opacity:.9}
 .dest .tag{position:absolute;top:18px;left:22px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:500}
@@ -175,23 +175,23 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:48px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
 
 /* Bouton WhatsApp flottant */
-.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .wa-float svg{width:32px;height:32px}
 
 /* ─── Accueil v2 : photos, moins d'effets « modèle » ─── */
-.hero.photo{background:#0B1F3A radial-gradient(circle at 85% 30%,#1a4fb8 0%,#0B1F3A 60%);padding:96px 0 170px}
-.hero.photo:before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:linear-gradient(90deg,rgba(11,31,58,.94) 0%,rgba(11,31,58,.82) 38%,rgba(11,31,58,.35) 70%,rgba(11,31,58,.2) 100%)}
+.hero.photo{background:var(--navy) radial-gradient(circle at 85% 30%,#16306B 0%,var(--navy) 60%);padding:96px 0 170px}
+.hero.photo:before{content:"";position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:linear-gradient(90deg,rgba(10,26,63,.94) 0%,rgba(10,26,63,.82) 38%,rgba(10,26,63,.35) 70%,rgba(10,26,63,.2) 100%)}
 .hero.photo .kicker{font-weight:600;color:var(--orange);margin-bottom:14px;font-size:15px}
 .hero.photo h1{max-width:560px}
 .hero.photo h1 span{color:#fff;box-shadow:inset 0 -.28em 0 var(--orange)}
 .hero.photo p.lead{max-width:500px}
 
 .pricelist{border-top:2px solid var(--navy)}
-.pricerow{display:grid;grid-template-columns:1.1fr 1.6fr 210px;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.pricerow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(220px,auto);gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
 .pricerow h3{margin:0;font-size:24px}
 .pricerow p{margin:0;color:var(--grey)}
 .pricerow .price{margin:0;text-align:right;white-space:nowrap}
-.pricerow .price small{display:block}
+.pricerow .price small{display:block;white-space:normal;max-width:240px;margin-left:auto}
 
 .gallery{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:520px}
 .gallery img{width:100%;height:100%;object-fit:cover;border-radius:14px}
@@ -228,9 +228,10 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
   .section{padding:64px 0}
   .hero{padding:56px 0 130px}
   .hero.photo{padding:56px 0 140px;background-position:62% 40%}
-  .hero.photo:before{background:linear-gradient(180deg,rgba(11,31,58,.86),rgba(11,31,58,.7) 60%,rgba(11,31,58,.92))}
+  .hero.photo:before{background:linear-gradient(180deg,rgba(10,26,63,.86),rgba(10,26,63,.7) 60%,rgba(10,26,63,.92))}
   .pricerow{grid-template-columns:1fr;gap:8px}
   .pricerow .price{text-align:left}
+  .pricerow .price small{margin-left:0}
   .gallery{height:380px}
   .reasons{grid-template-columns:1fr}
 }
@@ -327,7 +328,7 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 .driver-path h3{margin:0 0 8px}
 
 /* Garanties (NIF/STAT, assurance) */
-.trust-bar{background:var(--pale);border-bottom:1px solid var(--line)}
+.trust-bar{background:var(--lw-sable);border-bottom:1px solid var(--lw-ligne)}
 .trust-bar .container{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;padding:18px 20px;font-weight:600;color:var(--navy);font-size:15px}
 .trust-bar span{display:inline-flex;align-items:center;gap:8px}
 .trust-bar svg,.footer-trust svg{width:20px;height:20px;color:var(--orange);flex:none}
@@ -352,3 +353,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .vehicle-card span{color:rgba(255,255,255,.75)}
 .vehicle-card a{color:var(--orange);font-weight:600;text-decoration:none;margin-top:8px}
 .wa-note{font-size:14px;color:var(--grey);text-align:center;margin:10px 0 0}
+
+.split > *,.grid > *{min-width:0}
+.info b{overflow-wrap:anywhere}
+
+/* Encadré « En bref » (faits courts, citables) */
+.section.tight{padding:48px 0 0}
+.in-brief{max-width:860px;background:var(--lw-sable);border-left:5px solid var(--orange);border-radius:var(--radius);padding:22px 28px}
+.in-brief .label{display:block;margin-bottom:8px}
+.in-brief p{margin:0;font-size:18px}
+@media (max-width:600px){
+  .info{padding:16px;gap:12px}
+  .info .ico{width:44px;height:44px}
+  .info b{font-size:16px}
+}
