@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://madadrive.com/sitemap.xml
+Sitemap: https://louwaymada.com/sitemap.xml

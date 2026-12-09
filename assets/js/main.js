@@ -1,4 +1,4 @@
-// MadaDrive — menu mobile + formulaires de devis envoyés sur WhatsApp
+// LouwayMada — menu mobile + formulaires de devis envoyés sur WhatsApp
 (function () {
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('nav');
@@ -24,7 +24,7 @@
         return d.length === 3 ? d[2] + '/' + d[1] + '/' + d[0] : v;
       };
 
-      var lines = ['*DEMANDE CLIENT – MadaDrive*', ''];
+      var lines = ['*DEMANDE CLIENT – LouwayMada*', ''];
       if (get('service')) lines.push('• Prestation : ' + get('service'));
       if (get('depart')) lines.push('• Départ : ' + get('depart'));
       if (get('destination')) lines.push('• Destination : ' + get('destination'));
@@ -55,5 +55,18 @@
   var pre = new URLSearchParams(location.search).get('prestation');
   if (pre) document.querySelectorAll('select[name=service]').forEach(function (s) {
     for (var i = 0; i < s.options.length; i++) if (s.options[i].text === pre) s.selectedIndex = i;
+  });
+  var filters = document.querySelectorAll('.blog-filters button');
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-cat'), shown = 0;
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('.post-row').forEach(function (row) {
+        var ok = !cat || row.getAttribute('data-cat') === cat;
+        row.hidden = !ok; if (ok) shown++;
+      });
+      var empty = document.querySelector('.blog-empty');
+      if (empty) empty.hidden = shown > 0;
+    });
   });
 })();

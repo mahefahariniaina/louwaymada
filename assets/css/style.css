@@ -1,4 +1,4 @@
-/* MadaDrive — feuille de style principale (charte v1) */
+/* LouwayMada — feuille de style principale (charte v1) */
 :root{
   --blue:#1261F3;--blue-dark:#0A4BC4;--orange:#FF9D2E;--navy:#0B1F3A;--grey:#5B6B80;
   --bg:#F5F7FB;--pale:#E8F0FE;--white:#fff;--line:#E2E7EF;--wa:#25D366;--wa-dark:#1DA851;
@@ -37,7 +37,10 @@ p{margin:0 0 1em}
 /* En-tête */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
-.brand img{height:42px;width:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin:0}
+.logo-car{height:40px;width:auto;flex:none}
+.logo-name{font:900 30px/1 var(--title);color:var(--blue);letter-spacing:-.5px}
+.logo-name span{color:var(--orange)}
 .nav{display:flex;align-items:center;gap:26px}
 .nav a{color:var(--navy);text-decoration:none;font-weight:500;font-size:15px}
 .nav a:hover,.nav a[aria-current=page]{color:var(--blue)}
@@ -163,7 +166,11 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 /* Pied de page */
 .site-footer{background:var(--navy);color:rgba(255,255,255,.78);padding:72px 0 28px;font-size:15px;margin-top:88px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-.footer-brand img{width:230px;border-radius:14px;margin-bottom:16px}
+.footer-brand .brand{margin-bottom:16px}
+.footer-brand .logo-name{color:#fff}
+.footer-brand .logo-car path:nth-child(2),.footer-brand .logo-car circle{fill:#fff}
+.footer-brand .logo-car circle{stroke:var(--navy)}
+.footer-brand .logo-car path:nth-child(3){fill:var(--navy)}
 .site-footer h3{color:#fff;font-size:17px;margin-bottom:14px}
 .site-footer ul{list-style:none;padding:0;margin:0}
 .site-footer li{margin-bottom:9px}
@@ -237,7 +244,7 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
   .field-row,.specs{grid-template-columns:1fr 1fr}
   .cta{padding:48px 22px;border-radius:22px}
   .quote{padding:22px}
-  .brand img{height:36px}
+  .logo-car{height:32px} .logo-name{font-size:24px}
   .hero-ctas .btn{width:100%}
 }
 
@@ -304,3 +311,18 @@ td.num{font-weight:600;color:var(--blue);white-space:nowrap}
 
 .driver-path .big{display:block;font:900 40px/1 var(--title);color:var(--blue);margin-bottom:14px}
 .driver-path h3{margin:0 0 8px}
+
+/* Garanties (NIF/STAT, assurance) */
+.trust-bar{background:var(--pale);border-bottom:1px solid var(--line)}
+.trust-bar .container{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;padding:18px 20px;font-weight:600;color:var(--navy);font-size:15px}
+.trust-bar span{display:inline-flex;align-items:center;gap:8px}
+.trust-bar svg,.footer-trust svg{width:20px;height:20px;color:var(--orange);flex:none}
+.footer-trust{display:flex;align-items:center;gap:8px;margin:40px 0 0;color:#fff;font-weight:600}
+.footer-bottom a{text-decoration:underline}
+
+/* Blog : filtres par rubrique */
+.blog-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.blog-filters button{font:600 15px var(--body,inherit);padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.blog-filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.post-row[hidden]{display:none}
+.legal h2{margin-top:40px}

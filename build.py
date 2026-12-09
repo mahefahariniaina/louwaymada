@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Générateur du site MadaDrive.
+"""Générateur du site LouwayMada.
 
 Les pages sont écrites dans _pages/*.html (contenu seulement).
 La première ligne de chaque page contient ses métadonnées :
@@ -13,12 +13,21 @@ import json, re, pathlib, datetime, shutil, sys
 ROOT = pathlib.Path(__file__).parent
 
 # ─── À COMPLÉTER AVANT LA MISE EN LIGNE ─────────────────────────────
-SITE = "https://madadrive.com"
+SITE = "https://louwaymada.com"
 WHATSAPP = "261329039795"
 PHONE = "+261 32 90 397 95"
-EMAIL = "contact@madadrive.com"    # TODO : créer l'adresse
+EMAIL = "contact@louwaymada.com"   # redirigée vers le Gmail de Mahefa (Porkbun)
 HOURS = "7j/7, de 5 h à 22 h"      # TODO : confirmer les horaires
 # ────────────────────────────────────────────────────────────────────
+
+CAR = ('<svg class="logo-car" viewBox="0 0 120 66" aria-hidden="true">'
+       '<path d="M6 63 Q56 47 118 45 Q64 53 24 66 Z" fill="#FF9D2E"/>'
+       '<path d="M10 46 Q8 35 17 31 L31 27 Q42 11 58 10 L74 10 Q87 10 95 22 L104 28 Q113 31 113 41 L113 46 Q113 50 109 50 L14 50 Q10 50 10 46 Z" fill="#1261F3"/>'
+       '<path d="M43 26 Q49 15 59 14 L62 14 L62 26 Z M67 14 L74 14 Q83 15 89 26 L67 26 Z" fill="#fff"/>'
+       '<circle cx="34" cy="49" r="9" fill="#1261F3" stroke="#fff" stroke-width="4"/>'
+       '<circle cx="89" cy="49" r="9" fill="#1261F3" stroke="#fff" stroke-width="4"/></svg>')
+LOGO = CAR + '<span class="logo-name">Louway<span>Mada</span></span>'
+
 
 ICONS = {
     "chat": '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/>',
@@ -113,7 +122,7 @@ def header(active):
         f'<a href="{href}"{" aria-current=page" if key == active else ""}>{label}</a>' for key, href, label in NAV)
     return f'''<a class="skip" href="#main">Aller au contenu</a>
 <header class="site-header"><div class="container header-inner">
-<a class="brand" href="/" aria-label="MadaDrive, accueil"><img src="/assets/img/logo.png" alt="MadaDrive" width="640" height="112"></a>
+<a class="brand" href="/" aria-label="LouwayMada, accueil">{LOGO}</a>
 <nav class="nav" id="nav" aria-label="Menu principal">{links}
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icon("chat")} WhatsApp</a></nav>
 <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">{icon("menu")}</button>
@@ -124,7 +133,7 @@ def footer():
     year = datetime.date.today().year
     return f'''<footer class="site-footer"><div class="container">
 <div class="footer-grid">
-<div class="footer-brand"><img src="/assets/img/logo-blanc.png" alt="MadaDrive" width="520" height="98" loading="lazy">
+<div class="footer-brand"><p class="brand">{LOGO}</p>
 <p>Location de voiture avec chauffeur à Madagascar. Antananarivo et toutes les provinces.<br><b style="color:#fff">Madagascar, en toute confiance.</b></p></div>
 <div><h3>Nos services</h3><ul>
 <li><a href="/location-voiture-madagascar/">Location voiture Madagascar</a></li>
@@ -132,18 +141,20 @@ def footer():
 <li><a href="/transfert-aeroport-ivato/">Transfert aéroport Ivato</a></li>
 <li><a href="/location-voiture-entreprise/">Location au mois entreprises</a></li>
 <li><a href="/destinations/">Voyages en province</a></li></ul></div>
-<div><h3>MadaDrive</h3><ul>
+<div><h3>LouwayMada</h3><ul>
 <li><a href="/tarifs/">Tarifs</a></li>
 <li><a href="/blog/">Blog</a></li>
 <li><a href="/a-propos/">À propos</a></li>
-<li><a href="/contact/">Contact</a></li></ul></div>
+<li><a href="/contact/">Contact</a></li>
+<li><a href="/mentions-legales/">Mentions légales</a></li></ul></div>
 <div><h3>Contact</h3><ul>
 <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp : {PHONE}</a></li>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li>{HOURS}</li>
 <li>Antananarivo, Madagascar</li></ul></div>
 </div>
-<div class="footer-bottom"><span>© {year} MadaDrive. Tous droits réservés.</span><span>Location de voiture avec chauffeur à Madagascar</span></div>
+<p class="footer-trust">{icon("shield")} Entreprise déclarée à Madagascar (NIF et STAT) · Véhicule et passagers assurés</p>
+<div class="footer-bottom"><span>© {year} LouwayMada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a></span><span>Location de voiture avec chauffeur à Madagascar</span></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">{icon("chat")}</a>'''
 
@@ -151,10 +162,10 @@ def footer():
 BUSINESS = {
     "@type": "AutoRental",
     "@id": SITE + "/#business",
-    "name": "MadaDrive",
+    "name": "LouwayMada",
     "url": SITE + "/",
     "logo": SITE + "/assets/img/favicon-512.png",
-    "image": SITE + "/assets/img/logo-slogan.png",
+    "image": SITE + "/assets/img/favicon-512.png",
     "description": "Location de voiture et de minibus 12 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
     "slogan": "Madagascar, en toute confiance",
     "telephone": PHONE.replace(" ", ""),
@@ -174,7 +185,7 @@ def page(meta, body):
     url = SITE + path
     graph = [BUSINESS, {"@type": "WebPage", "@id": url, "url": url, "name": meta["title"],
                         "description": meta["description"], "inLanguage": "fr",
-                        "isPartOf": {"@type": "WebSite", "name": "MadaDrive", "url": SITE + "/"}}]
+                        "isPartOf": {"@type": "WebSite", "name": "LouwayMada", "url": SITE + "/"}}]
     if path != "/":
         crumbs = [("Accueil", "/")] + meta.get("crumbs", [(meta.get("crumb", meta["title"]), path)])
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -196,11 +207,10 @@ def page(meta, body):
 <meta name="description" content="{meta["description"]}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MadaDrive">
+<meta property="og:site_name" content="LouwayMada">
 <meta property="og:title" content="{meta["title"]}">
 <meta property="og:description" content="{meta["description"]}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/img/logo-slogan.png">
 <meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#1261F3">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
@@ -318,15 +328,15 @@ def article_page(a, others):
             "crumbs": [("Blog", "/blog/"), (a["h1"], path)],
             "extra": [{"@type": "BlogPosting", "headline": a["h1"], "description": a["description"],
                        "datePublished": a["date"], "dateModified": a["date"], "inLanguage": "fr",
-                       "mainEntityOfPage": SITE + path, "image": SITE + "/assets/img/logo-slogan.png",
-                       "author": {"@type": "Organization", "name": "MadaDrive", "url": SITE + "/"},
+                       "mainEntityOfPage": SITE + path, "image": SITE + "/assets/img/favicon-512.png",
+                       "author": {"@type": "Organization", "name": "LouwayMada", "url": SITE + "/"},
                        "publisher": {"@id": SITE + "/#business"}}]}
     return path, page(meta, render(body))
 
 
 def blog_index(arts):
     if arts:
-        items = "".join(f"""<article class="post-row">
+        items = "".join(f"""<article class="post-row" data-cat="{a['category']}">
 <p class="post-meta">{a['category']} · {date_fr(a['date'])}{' · <b>programmé</b>' if a['future'] else ''}</p>
 <h2><a href="/blog/{a['slug']}/">{a['h1']}</a></h2>
 <p>{a['excerpt']}</p>
@@ -337,15 +347,22 @@ def blog_index(arts):
     body = f"""<section class="hero navy page-hero"><div class="container">
 <div class="breadcrumb"><a href="/">Accueil</a> › Blog</div>
 <p class="kicker">Le carnet de route</p>
-<h1>Voyager à Madagascar, conseils de chauffeurs</h1>
-<p class="lead">Prix, itinéraires, temps de trajet, récits de nos voyages : tout ce qu'il faut savoir pour circuler sereinement à Madagascar.</p>
+<h1>Actualités, aventures et conseils de route</h1>
+<p class="lead">Les nouvelles de LouwayMada, les récits de nos trajets sur les routes de Madagascar et nos conseils pratiques : prix, itinéraires, temps de trajet.</p>
 </div>{{{{ROAD}}}}</section>
 <section class="section"><div class="container"><div class="post-list">
+<div class="blog-filters" role="group" aria-label="Filtrer par rubrique">
+<button type="button" data-cat="" aria-pressed="true">Tout</button>
+<button type="button" data-cat="Actualités" aria-pressed="false">Actualités</button>
+<button type="button" data-cat="Aventures" aria-pressed="false">Aventures</button>
+<button type="button" data-cat="Conseils" aria-pressed="false">Conseils</button>
+</div>
 {items}
+<p class="lead blog-empty" hidden>Rien ici pour l'instant : les récits de nos premiers trajets arrivent bientôt.</p>
 </div></div></section>
 {{{{CTA}}}}"""
-    meta = {"path": "/blog/", "title": "Blog : voyager à Madagascar avec chauffeur | MadaDrive",
-            "description": "Prix de location, itinéraires, temps de trajet et récits de voyage : les conseils de MadaDrive pour circuler à Madagascar.",
+    meta = {"path": "/blog/", "title": "Blog : voyager à Madagascar avec chauffeur | LouwayMada",
+            "description": "Prix de location, itinéraires, temps de trajet et récits de voyage : les conseils de LouwayMada pour circuler à Madagascar.",
             "nav": "blog", "crumb": "Blog"}
     return page(meta, render(body))
 
@@ -389,7 +406,7 @@ def main():
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n',
         encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    (ROOT / "CNAME").write_text("madadrive.com\n", encoding="utf-8")
+    (ROOT / "CNAME").write_text("louwaymada.com\n", encoding="utf-8")
     print("✓ sitemap.xml, robots.txt, CNAME")
 
 
