@@ -72,7 +72,35 @@
       if (get('email')) lines.push('• E-mail : ' + get('email'));
       lines.push('• Envoyé depuis : ' + document.title.split('|')[0].trim());
 
-      var url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(lines.join('\n'));
+      var text = lines.join('\n');
+
+      // 1) E-mail automatique à contact@louwaymada.com (FormSubmit, gratuit),
+      //    envoyé quoi que fasse le client ensuite. keepalive : la requête part
+      //    même si la page change d'onglet ou se recharge.
+      var mail = new FormData();
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (el.name && el.value && el.type !== 'submit') mail.append(el.name, el.value.trim());
+      });
+      mail.append('_subject', 'DEMANDE CLIENT LouWay Mada – ' + (get('nom') || 'nouveau contact'));
+      mail.append('_template', 'table');
+      mail.append('_captcha', 'false');
+      mail.append('page', location.href);
+      if (get('email')) mail.append('_replyto', get('email'));
+      fetch('https://formsubmit.co/ajax/contact@louwaymada.com', {
+        method: 'POST', body: mail, headers: { 'Accept': 'application/json' }, keepalive: true
+      }).catch(function () {});
+
+      // 2) Alerte WhatsApp automatique sur le téléphone du gérant (CallMeBot, gratuit).
+      //    Active dès que CALLMEBOT_KEY est renseignée.
+      var CALLMEBOT_KEY = '';
+      if (CALLMEBOT_KEY) {
+        fetch('https://api.callmebot.com/whatsapp.php?phone=' + number +
+          '&apikey=' + CALLMEBOT_KEY + '&text=' + encodeURIComponent(text),
+          { mode: 'no-cors', keepalive: true }).catch(function () {});
+      }
+
+      // 3) Le client peut aussi nous écrire directement sur WhatsApp.
+      var url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
       var win = window.open(url, '_blank');
       if (!win) location.href = url;   // fenêtre bloquée : on ouvre WhatsApp dans l'onglet
       var note = form.querySelector('.wa-note');
