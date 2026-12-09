@@ -233,7 +233,7 @@ BUSINESS = {
 
 LLMS = """# LouWay Mada
 
-> LouWay Mada loue un minibus 12 places climatisé avec chauffeur à Antananarivo (Madagascar), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+> LouWay Mada loue un minibus 12 places climatisé avec chauffeur partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
 ## Prix (carburant en plus, même prix de 1 à 12 passagers)
 - Journée avec chauffeur à Antananarivo (25 km autour) : 120 000 Ar
@@ -414,7 +414,7 @@ def article_page(a, others):
 <aside class="article-aside">
 <div class="aside-box">
 <h3>Besoin d'un chauffeur ?</h3>
-<p>Minibus 12 places climatisé avec chauffeur, à Tana et en province.</p>
+<p>Minibus 12 places climatisé avec chauffeur, partout à Madagascar.</p>
 <p class="price" style="font-size:26px">120 000 Ar<small>la journée à Tana, carburant en plus</small></p>
 <a class="btn btn-wa" style="width:100%" href="https://wa.me/{{{{WA}}}}" target="_blank" rel="noopener">{{{{ICON:chat}}}} Demander un devis</a>
 <a class="aside-link" href="/tarifs/">Voir tous les tarifs →</a>
