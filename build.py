@@ -246,7 +246,7 @@ BUSINESS = {
         {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 200 à 500 km", "price": "250000", "priceCurrency": "MGA"},
         {"@type": "Offer", "name": "Journée avec chauffeur, voyage de plus de 500 km", "price": "300000", "priceCurrency": "MGA"},
         {"@type": "Offer", "name": "Location au mois avec chauffeur (entreprises et ONG), sur devis",
-         "priceSpecification": {"@type": "PriceSpecification", "minPrice": "2400000", "priceCurrency": "MGA"}},
+         "priceSpecification": {"@type": "PriceSpecification", "minPrice": "3000000", "priceCurrency": "MGA"}},
     ],
 }
 
@@ -262,7 +262,7 @@ LLMS = """# LouWay Mada
 - Voyage de plus de 500 km (Majunga, Morondava, Tuléar, Diego, Fort-Dauphin…) : 300 000 Ar
 - Hors de la ville, repas et nuitée du chauffeur en plus, à la charge du client
 - Location uniquement avec chauffeur : pas de location sans chauffeur
-- Location au mois pour entreprises et ONG : à partir de 2 400 000 Ar par mois, sur devis (chauffeur, assurance, entretien compris)
+- Location au mois pour entreprises et ONG : sur devis, à partir de 3 000 000 Ar par mois pour 20 jours ouvrés (chauffeur, assurance, entretien compris) ; 7j/7, 24h/24 ou soirées sur devis ; NIF et STAT communiqués sur demande
 - Transfert aéroport Ivato : sur devis, 7j/7 et 24h/24 sur réservation
 - Disponibilité : 7j/7 et 24h/24 pour répondre aux demandes de devis
 
