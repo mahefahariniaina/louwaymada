@@ -255,12 +255,12 @@ LLMS = """# LouWay Mada
 
 > LouWay Mada loue un minibus 11 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
-## Prix par jour, chauffeur compris (carburant en plus, même prix de 1 à 11 passagers)
+## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix de 1 à 11 passagers)
 - En ville, Antananarivo et moins de 50 km : 150 000 Ar
 - Voyage de 50 à 200 km (Ampefy, Mantasoa, Antsirabe, Andasibe…) : 200 000 Ar
 - Voyage de 200 à 500 km (Tamatave, Fianarantsoa…) : 250 000 Ar
 - Voyage de plus de 500 km (Majunga, Morondava, Tuléar, Diego, Fort-Dauphin…) : 300 000 Ar
-- Hors de la ville, repas et nuitée du chauffeur compris
+- Hors de la ville, repas et nuitée du chauffeur en plus, à la charge du client
 - Location uniquement avec chauffeur : pas de location sans chauffeur
 - Location au mois pour entreprises et ONG : à partir de 2 400 000 Ar par mois, sur devis (chauffeur, assurance, entretien compris)
 - Transfert aéroport Ivato : sur devis, 7j/7 et 24h/24 sur réservation
