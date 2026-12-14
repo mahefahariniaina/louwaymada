@@ -15,7 +15,8 @@ ROOT = pathlib.Path(__file__).parent
 # ─── À COMPLÉTER AVANT LA MISE EN LIGNE ─────────────────────────────
 SITE = "https://louwaymada.com"
 WHATSAPP = "261329039795"
-PHONE = "+261 32 90 397 95"
+PHONE = "+261 32 90 397 95"    # WhatsApp et appels
+PHONE2 = "+261 32 47 014 17"   # appels
 EMAIL = "contact@louwaymada.com"   # redirigée vers le Gmail de Mahefa (Porkbun)
 HOURS = "7j/7 et 24h/24 · devis rapide sur WhatsApp"
 # ────────────────────────────────────────────────────────────────────
@@ -173,6 +174,7 @@ def cta(title="Prêt à prendre la route ?", text="Dites-nous où vous allez : n
 <div class="hero-ctas">
 <a class="btn btn-wa" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{icon("chat")} Écrire sur WhatsApp</a>
 <a class="btn btn-ghost" href="tel:{PHONE.replace(' ', '')}">{icon("phone")} {PHONE}</a>
+<a class="btn btn-ghost" href="tel:{PHONE2.replace(' ', '')}">{icon("phone")} {PHONE2}</a>
 </div></div></div></section>'''
 
 
@@ -219,6 +221,8 @@ def footer():
 <li><a href="/mentions-legales/">Mentions légales</a></li></ul></div>
 <div><h3>Contact</h3><ul>
 <li><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">WhatsApp : {PHONE}</a></li>
+<li><a href="tel:{PHONE.replace(' ', '')}">Appels : {PHONE}</a></li>
+<li><a href="tel:{PHONE2.replace(' ', '')}">Appels : {PHONE2}</a></li>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
 <li>{HOURS}</li>
 <li>Antananarivo, Madagascar</li></ul></div>
@@ -238,13 +242,13 @@ BUSINESS = {
     "image": SITE + "/assets/img/og-image.png",
     "description": "Location de voiture et de minibus 12 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
     "slogan": "Madagascar, en toute confiance",
-    "telephone": PHONE.replace(" ", ""),
+    "telephone": [PHONE.replace(" ", ""), PHONE2.replace(" ", "")],
     "email": EMAIL,
     "priceRange": "À partir de 120 000 Ar / jour",
     "currenciesAccepted": "MGA, EUR",
     "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
     "areaServed": {"@type": "Country", "name": "Madagascar"},
-    "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": PHONE.replace(" ", ""),
+    "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": [PHONE.replace(" ", ""), PHONE2.replace(" ", "")],
                      "email": EMAIL, "availableLanguage": ["fr", "mg"]},
     "makesOffer": [
         {"@type": "Offer", "name": "Journée avec chauffeur en ville (Antananarivo, moins de 50 km)", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "120000", "priceCurrency": "MGA"}},
@@ -271,7 +275,8 @@ LLMS = """# LouWay Mada
 - Disponibilité : 7j/7 et 24h/24 pour répondre aux demandes de devis
 
 ## Contact
-- WhatsApp et téléphone : {PHONE}
+- WhatsApp : {PHONE}
+- Téléphone : {PHONE} ou {PHONE2}
 - E-mail : {EMAIL}
 - Zone : Antananarivo et toutes les provinces de Madagascar
 - Langues : malgache, français ; les chauffeurs comprennent l'anglais
@@ -392,7 +397,8 @@ def render(body):
                   lambda m: img_tag(PHOTOS[m.group(1)], alt=m.group(2), sizes=m.group(3) or "(max-width:960px) 100vw, 50vw"), body)
     body = re.sub(r"\{\{ICON:(\w+)\}\}", lambda m: icon(m.group(1)), body)
     return (body.replace("{{WA}}", WHATSAPP).replace("{{PHONE}}", PHONE)
-                .replace("{{PHONE_TEL}}", PHONE.replace(" ", "")).replace("{{EMAIL}}", EMAIL)
+                .replace("{{PHONE_TEL}}", PHONE.replace(" ", "")).replace("{{PHONE2}}", PHONE2)
+                .replace("{{PHONE2_TEL}}", PHONE2.replace(" ", "")).replace("{{EMAIL}}", EMAIL)
                 .replace("{{HOURS}}", HOURS))
 
 
@@ -545,7 +551,7 @@ def main():
     bots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in
                    ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended"])
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\n{bots}Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    (ROOT / "llms.txt").write_text(LLMS.format(SITE=SITE, PHONE=PHONE, EMAIL=EMAIL), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(LLMS.format(SITE=SITE, PHONE=PHONE, PHONE2=PHONE2, EMAIL=EMAIL), encoding="utf-8")
     (ROOT / "CNAME").write_text("louwaymada.com\n", encoding="utf-8")
     print("✓ sitemap.xml, robots.txt, CNAME")
 
