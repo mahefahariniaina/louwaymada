@@ -1,10 +1,14 @@
 # LouWay Mada
 
-> LouWay Mada loue un minibus 12 places climatisé avec chauffeur partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+> LouWay Mada loue un minibus 11 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
-## Prix (carburant en plus, même prix de 1 à 12 passagers)
-- Journée avec chauffeur à Antananarivo (25 km autour) : 120 000 Ar
-- Journée avec chauffeur en province (repas et nuit du chauffeur compris) : 230 000 Ar
+## Prix par jour, chauffeur compris (carburant en plus, même prix de 1 à 11 passagers)
+- En ville, Antananarivo et moins de 50 km : 150 000 Ar
+- Voyage de 50 à 200 km (Ampefy, Mantasoa, Antsirabe, Andasibe…) : 200 000 Ar
+- Voyage de 200 à 500 km (Tamatave, Fianarantsoa…) : 250 000 Ar
+- Voyage de plus de 500 km (Majunga, Morondava, Tuléar, Diego, Fort-Dauphin…) : 300 000 Ar
+- Hors de la ville, repas et nuitée du chauffeur compris
+- Location uniquement avec chauffeur : pas de location sans chauffeur
 - Location au mois pour entreprises et ONG : à partir de 2 400 000 Ar par mois, sur devis (chauffeur, assurance, entretien compris)
 - Transfert aéroport Ivato : sur devis, 7j/7 et 24h/24 sur réservation
 - Disponibilité : 7j/7 et 24h/24 pour répondre aux demandes de devis
@@ -17,7 +21,7 @@
 
 ## Pages
 - [Location voiture avec chauffeur à Madagascar](https://louwaymada.com/location-voiture-madagascar/)
-- [Minibus 12 places avec chauffeur](https://louwaymada.com/location-minibus-avec-chauffeur/)
+- [Minibus 11 places avec chauffeur](https://louwaymada.com/location-minibus-avec-chauffeur/)
 - [Transfert aéroport Ivato](https://louwaymada.com/transfert-aeroport-ivato/)
 - [Voyages en province](https://louwaymada.com/destinations/)
 - [Location au mois pour entreprises](https://louwaymada.com/location-voiture-entreprise/)

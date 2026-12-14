@@ -66,10 +66,26 @@ def unsplash(pid, w):
     return f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70"
 
 
+# Nos propres photos du véhicule (plaque floutée), en WebP dans assets/img/vehicule/ : nom -> (largeurs, ratio h/l)
+LOCAL = {
+    "van-lac": ((700, 1100), 1750 / 1500), "van-face": ((700, 1100), 1750 / 1500),
+    "van-34": ((700, 1100), 1750 / 1500), "van-profil": ((700, 1100), 1750 / 1500),
+    "van-large": ((960, 1600, 2200), 1780 / 3024), "coffre": ((700, 1100), 1750 / 1500),
+    "interieur": ((800, 1400), 0.75), "sieges": ((800, 1400), 0.75), "allee": ((800, 1400), 0.75),
+}
+
+
 def img_tag(pid, alt="", cls="", sizes="100vw", eager=False):
-    srcset = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (640, 960, 1400, 2000))
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
+    if pid.startswith("local:"):
+        name = pid[6:]
+        widths, ratio = LOCAL[name]
+        srcset = ", ".join(f"/assets/img/vehicule/{name}-{w}.webp {w}w" for w in widths)
+        w = widths[-1]
+        return (f'<img{c} src="/assets/img/vehicule/{name}-{w}.webp" srcset="{srcset}" sizes="{sizes}" '
+                f'width="{w}" height="{round(w * ratio)}" alt="{alt}" {load}>')
+    srcset = ", ".join(f"{unsplash(pid, w)} {w}w" for w in (640, 960, 1400, 2000))
     return f'<img{c} src="{unsplash(pid, 1400)}" srcset="{srcset}" sizes="{sizes}" alt="{alt}" {load}>'
 
 
@@ -89,12 +105,14 @@ PHOTOS = {
     "tana": "1624272909636-4995421e37e7",          # Antananarivo
     "tana-route": "1652020706058-223a55175214",
     "coucher": "1585335740623-f7a1f0c446eb",
+    # Notre minibus (photos LouWay Mada)
+    **{k: "local:" + k for k in LOCAL},
 }
 
 
 SERVICES = [
     ("location", "/location-voiture-madagascar/", "Location voiture avec chauffeur", "À Tana et dans toute l'île"),
-    ("minibus", "/location-minibus-avec-chauffeur/", "Minibus 12 places", "Familles, groupes, événements"),
+    ("minibus", "/location-minibus-avec-chauffeur/", "Minibus 11 places", "Familles, groupes, événements"),
     ("aeroport", "/transfert-aeroport-ivato/", "Transfert aéroport Ivato", "Arrivées et départs, jour et nuit"),
     ("destinations", "/destinations/", "Voyages en province", "RN2, RN4, RN7 et plus"),
     ("entreprises", "/location-voiture-entreprise/", "Location au mois", "Entreprises et ONG"),
@@ -127,7 +145,7 @@ def quote_form(title="Votre devis en 2 minutes", sub="Réponse rapide sur WhatsA
 </div>
 <div class="field-row">
 <div class="field"><label for="q-date">Dates ou période *</label><input id="q-date" name="periode" required placeholder="Ex. du 12 au 15 décembre"></div>
-<div class="field"><label for="q-pax">Passagers</label><select id="q-pax" name="passagers"><option>1 à 4</option><option>5 à 8</option><option>9 à 12 (maximum)</option></select></div>
+<div class="field"><label for="q-pax">Passagers</label><select id="q-pax" name="passagers"><option>1 à 4</option><option>5 à 8</option><option>9 à 11 (maximum)</option></select></div>
 </div>
 <div class="field-row">
 <div class="field"><label for="q-nom">Votre nom *</label><input id="q-nom" name="nom" required autocomplete="name"></div>
@@ -183,7 +201,7 @@ def footer():
 <p>Location de voiture avec chauffeur à Madagascar. Antananarivo et toutes les provinces.</p></div>
 <div><h3>Nos services</h3><ul>
 <li><a href="/location-voiture-madagascar/">Location voiture Madagascar</a></li>
-<li><a href="/location-minibus-avec-chauffeur/">Minibus 12 places avec chauffeur</a></li>
+<li><a href="/location-minibus-avec-chauffeur/">Minibus 11 places avec chauffeur</a></li>
 <li><a href="/transfert-aeroport-ivato/">Transfert aéroport Ivato</a></li>
 <li><a href="/location-voiture-entreprise/">Location au mois entreprises</a></li>
 <li><a href="/destinations/">Voyages en province</a></li></ul></div>
@@ -212,19 +230,21 @@ BUSINESS = {
     "url": SITE + "/",
     "logo": SITE + "/assets/img/icon-512.png",
     "image": SITE + "/assets/img/og-image.png",
-    "description": "Location de voiture et de minibus 12 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
+    "description": "Location de voiture et de minibus 11 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
     "slogan": "Madagascar, en toute confiance",
     "telephone": PHONE.replace(" ", ""),
     "email": EMAIL,
-    "priceRange": "À partir de 120 000 Ar / jour",
+    "priceRange": "À partir de 150 000 Ar / jour",
     "currenciesAccepted": "MGA, EUR",
     "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
     "areaServed": {"@type": "Country", "name": "Madagascar"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": PHONE.replace(" ", ""),
                      "email": EMAIL, "availableLanguage": ["fr", "mg"]},
     "makesOffer": [
-        {"@type": "Offer", "name": "Journée avec chauffeur à Antananarivo", "price": "120000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Journée avec chauffeur en province", "price": "230000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur en ville (Antananarivo, moins de 50 km)", "price": "150000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 50 à 200 km", "price": "200000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 200 à 500 km", "price": "250000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de plus de 500 km", "price": "300000", "priceCurrency": "MGA"},
         {"@type": "Offer", "name": "Location au mois avec chauffeur (entreprises et ONG), sur devis",
          "priceSpecification": {"@type": "PriceSpecification", "minPrice": "2400000", "priceCurrency": "MGA"}},
     ],
@@ -233,11 +253,15 @@ BUSINESS = {
 
 LLMS = """# LouWay Mada
 
-> LouWay Mada loue un minibus 12 places climatisé avec chauffeur partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+> LouWay Mada loue un minibus 11 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
-## Prix (carburant en plus, même prix de 1 à 12 passagers)
-- Journée avec chauffeur à Antananarivo (25 km autour) : 120 000 Ar
-- Journée avec chauffeur en province (repas et nuit du chauffeur compris) : 230 000 Ar
+## Prix par jour, chauffeur compris (carburant en plus, même prix de 1 à 11 passagers)
+- En ville, Antananarivo et moins de 50 km : 150 000 Ar
+- Voyage de 50 à 200 km (Ampefy, Mantasoa, Antsirabe, Andasibe…) : 200 000 Ar
+- Voyage de 200 à 500 km (Tamatave, Fianarantsoa…) : 250 000 Ar
+- Voyage de plus de 500 km (Majunga, Morondava, Tuléar, Diego, Fort-Dauphin…) : 300 000 Ar
+- Hors de la ville, repas et nuitée du chauffeur compris
+- Location uniquement avec chauffeur : pas de location sans chauffeur
 - Location au mois pour entreprises et ONG : à partir de 2 400 000 Ar par mois, sur devis (chauffeur, assurance, entretien compris)
 - Transfert aéroport Ivato : sur devis, 7j/7 et 24h/24 sur réservation
 - Disponibilité : 7j/7 et 24h/24 pour répondre aux demandes de devis
@@ -250,7 +274,7 @@ LLMS = """# LouWay Mada
 
 ## Pages
 - [Location voiture avec chauffeur à Madagascar]({SITE}/location-voiture-madagascar/)
-- [Minibus 12 places avec chauffeur]({SITE}/location-minibus-avec-chauffeur/)
+- [Minibus 11 places avec chauffeur]({SITE}/location-minibus-avec-chauffeur/)
 - [Transfert aéroport Ivato]({SITE}/transfert-aeroport-ivato/)
 - [Voyages en province]({SITE}/destinations/)
 - [Location au mois pour entreprises]({SITE}/location-voiture-entreprise/)
@@ -414,8 +438,8 @@ def article_page(a, others):
 <aside class="article-aside">
 <div class="aside-box">
 <h3>Besoin d'un chauffeur ?</h3>
-<p>Minibus 12 places climatisé avec chauffeur, partout à Madagascar.</p>
-<p class="price" style="font-size:26px">120 000 Ar<small>la journée à Tana, carburant en plus</small></p>
+<p>Minibus 11 places climatisé avec chauffeur, partout à Madagascar.</p>
+<p class="price" style="font-size:26px">150 000 Ar<small>la journée en ville, carburant en plus</small></p>
 <a class="btn btn-wa" style="width:100%" href="https://wa.me/{{{{WA}}}}" target="_blank" rel="noopener">{{{{ICON:chat}}}} Demander un devis</a>
 <a class="aside-link" href="/tarifs/">Voir tous les tarifs →</a>
 </div>
