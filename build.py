@@ -71,7 +71,9 @@ LOCAL = {
     "van-lac": ((700, 1100), 1750 / 1500), "van-face": ((700, 1100), 1750 / 1500),
     "van-34": ((700, 1100), 1750 / 1500), "van-profil": ((700, 1100), 1750 / 1500),
     "van-large": ((960, 1600, 2200), 1780 / 3024), "van-hero": ((960, 1600, 2400), 2330 / 3024), "coffre": ((700, 1100), 1750 / 1500),
-    "interieur": ((800, 1400), 0.75), "sieges": ((800, 1400), 0.75), "allee": ((800, 1400), 0.75),
+    "interieur": ((800, 1400), 0.75), "porte": ((800, 1400), 0.75), "rangees": ((800, 1400), 0.75),
+    "van-trois-quarts": ((700, 1100), 1750 / 1500), "van-avant": ((700, 1100), 1750 / 1500),
+    "van-calandre": ((700, 1100), 1750 / 1500), "van-arriere": ((700, 1100), 1750 / 1500), "sieges": ((800, 1400), 0.75), "allee": ((800, 1400), 0.75),
 }
 
 
@@ -160,7 +162,7 @@ def quote_form(title="Votre devis en 2 minutes", sub="Réponse rapide sur WhatsA
 
 def cta(title="Prêt à prendre la route ?", text="Dites-nous où vous allez : nous vous répondons avec un prix clair, qui dit tout ce qui est inclus."):
     return f'''<section class="section"><div class="container"><div class="cta">
-{img_tag(PHOTOS["coucher"], sizes="(max-width:1240px) 100vw, 1240px")}
+{img_tag(PHOTOS["van-large"], alt="Le minibus LouWay Mada prêt pour la route", sizes="(max-width:1240px) 100vw, 1240px")}
 <span class="label">Réservation</span>
 <h2>{title}</h2>
 <p>{text}</p>
@@ -358,12 +360,13 @@ def page(meta, body):
 CHAUFFEURS = """<section class="section" id="chauffeurs"><div class="container"><div class="drivers">
 <div class="drivers-intro"><span class="label">Nos chauffeurs</span>
 <h2>Des pros de la route, en ville comme en province</h2>
-<p>Des années de taxi dans les rues de Tana, plus de 7 ans sur les routes nationales : ils savent quand partir, par où passer et où s'arrêter.</p></div>
+<p>Des années de taxi dans les rues de Tana, plus de 7 ans sur les routes nationales : ils savent quand partir, par où passer et où s'arrêter.</p>
+<figure class="drivers-photo">{{IMG:porte|L'intérieur du minibus, vu depuis la porte latérale|(max-width:960px) 100vw, 40vw}}</figure></div>
 <ul class="drivers-points">
 <li>{{ICON:route}}<span><b>15 ans de taxi à Tana</b>Puis chauffeur personnel, en ville et en région</span></li>
 <li>{{ICON:map}}<span><b>7 ans et + sur les nationales</b>RN2, RN4, RN7 : routes, étapes, bons arrêts</span></li>
 <li>{{ICON:chat}}<span><b>Malgache et français</b>Et ils comprennent l'anglais</span></li>
-<li>{{ICON:shield}}<span><b>Zéro alcool, zéro tabac</b>Ponctuels, discrets et accueillants</span></li>
+<li>{{ICON:shield}}<span><b>Zéro alcool au volant</b>Ponctuels, discrets et accueillants</span></li>
 </ul>
 </div></div></section>"""
 
