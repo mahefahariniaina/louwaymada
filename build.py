@@ -240,16 +240,16 @@ BUSINESS = {
     "slogan": "Madagascar, en toute confiance",
     "telephone": PHONE.replace(" ", ""),
     "email": EMAIL,
-    "priceRange": "À partir de 150 000 Ar / jour",
+    "priceRange": "À partir de 120 000 Ar / jour",
     "currenciesAccepted": "MGA, EUR",
     "address": {"@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG"},
     "areaServed": {"@type": "Country", "name": "Madagascar"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "reservations", "telephone": PHONE.replace(" ", ""),
                      "email": EMAIL, "availableLanguage": ["fr", "mg"]},
     "makesOffer": [
-        {"@type": "Offer", "name": "Journée avec chauffeur en ville (Antananarivo, moins de 50 km)", "price": "150000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 50 à 600 km", "price": "200000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de plus de 600 km", "price": "250000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur en ville (Antananarivo, moins de 50 km)", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "120000", "priceCurrency": "MGA"}},
+        {"@type": "Offer", "name": "Journée avec chauffeur, en province jusqu'à 600 km", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "200000", "priceCurrency": "MGA"}},
+        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de plus de 600 km", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "250000", "priceCurrency": "MGA"}},
         {"@type": "Offer", "name": "Location au mois avec chauffeur (entreprises et ONG), sur devis",
          "priceSpecification": {"@type": "PriceSpecification", "minPrice": "3000000", "priceCurrency": "MGA"}},
     ],
@@ -261,9 +261,9 @@ LLMS = """# LouWay Mada
 > LouWay Mada loue un minibus 12 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
 ## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix quel que soit le nombre de passagers)
-- En ville, Antananarivo et moins de 50 km : 150 000 Ar
-- Voyage de 50 à 600 km (Ampefy, Mantasoa, Antsirabe, Andasibe, Tamatave, Fianarantsoa, Majunga…) : 200 000 Ar
-- Voyage de plus de 600 km (Morondava, Tuléar, Diego, Fort-Dauphin…) : 250 000 Ar
+- En ville, Antananarivo et moins de 50 km : à partir de 120 000 Ar
+- En province, jusqu'à 600 km (Ampefy, Mantasoa, Antsirabe, Andasibe, Tamatave, Fianarantsoa, Majunga…) : à partir de 200 000 Ar
+- Voyage de plus de 600 km (Morondava, Tuléar, Diego, Fort-Dauphin…) : à partir de 250 000 Ar
 - Hors de la ville, repas et nuitée du chauffeur en plus, à la charge du client
 - Location uniquement avec chauffeur : pas de location sans chauffeur
 - Location au mois pour entreprises et ONG : sur devis, à partir de 3 000 000 Ar par mois pour 20 jours ouvrés (chauffeur, assurance, entretien compris) ; 7j/7, 24h/24 ou soirées sur devis ; NIF et STAT communiqués sur demande
@@ -453,7 +453,7 @@ def article_page(a, others):
 <div class="aside-box">
 <h3>Besoin d'un chauffeur ?</h3>
 <p>Minibus 12 places climatisé avec chauffeur, partout à Madagascar.</p>
-<p class="price" style="font-size:26px">150 000 Ar<small>la journée en ville, carburant en plus</small></p>
+<p class="price" style="font-size:26px"><small>à partir de</small>120 000 Ar<small>la journée en ville, carburant en plus</small></p>
 <a class="btn btn-wa" style="width:100%" href="https://wa.me/{{{{WA}}}}" target="_blank" rel="noopener">{{{{ICON:chat}}}} Demander un devis</a>
 <a class="aside-link" href="/tarifs/">Voir tous les tarifs →</a>
 </div>
