@@ -26,4 +26,13 @@
 - [Voyages en province](https://louwaymada.com/destinations/)
 - [Location au mois pour entreprises](https://louwaymada.com/location-voiture-entreprise/)
 - [Tarifs détaillés](https://louwaymada.com/tarifs/)
+
+## Trajets depuis Antananarivo (distance, durée, prix)
+- [Tana – Antsirabe](https://louwaymada.com/trajets/tana-antsirabe/)
+- [Tana – Andasibe](https://louwaymada.com/trajets/tana-andasibe/)
+- [Tana – Ampefy](https://louwaymada.com/trajets/tana-ampefy/)
+- [Tana – Tamatave](https://louwaymada.com/trajets/tana-tamatave/)
+- [Tana – Fianarantsoa](https://louwaymada.com/trajets/tana-fianarantsoa/)
+- [Tana – Majunga](https://louwaymada.com/trajets/tana-majunga/)
+- [Tana – Morondava](https://louwaymada.com/trajets/tana-morondava/)
 - [Blog](https://louwaymada.com/blog/)

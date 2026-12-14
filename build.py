@@ -285,6 +285,15 @@ LLMS = """# LouWay Mada
 - [Voyages en province]({SITE}/destinations/)
 - [Location au mois pour entreprises]({SITE}/location-voiture-entreprise/)
 - [Tarifs détaillés]({SITE}/tarifs/)
+
+## Trajets depuis Antananarivo (distance, durée, prix)
+- [Tana – Antsirabe]({SITE}/trajets/tana-antsirabe/)
+- [Tana – Andasibe]({SITE}/trajets/tana-andasibe/)
+- [Tana – Ampefy]({SITE}/trajets/tana-ampefy/)
+- [Tana – Tamatave]({SITE}/trajets/tana-tamatave/)
+- [Tana – Fianarantsoa]({SITE}/trajets/tana-fianarantsoa/)
+- [Tana – Majunga]({SITE}/trajets/tana-majunga/)
+- [Tana – Morondava]({SITE}/trajets/tana-morondava/)
 - [Blog]({SITE}/blog/)
 """
 
