@@ -249,8 +249,8 @@ BUSINESS = {
     "makesOffer": [
         {"@type": "Offer", "name": "Journée avec chauffeur en ville (Antananarivo, moins de 50 km)", "price": "150000", "priceCurrency": "MGA"},
         {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 50 à 200 km", "price": "200000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 200 à 500 km", "price": "250000", "priceCurrency": "MGA"},
-        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de plus de 500 km", "price": "300000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de 200 à 600 km", "price": "250000", "priceCurrency": "MGA"},
+        {"@type": "Offer", "name": "Journée avec chauffeur, voyage de plus de 600 km", "price": "300000", "priceCurrency": "MGA"},
         {"@type": "Offer", "name": "Location au mois avec chauffeur (entreprises et ONG), sur devis",
          "priceSpecification": {"@type": "PriceSpecification", "minPrice": "3000000", "priceCurrency": "MGA"}},
     ],
@@ -264,8 +264,8 @@ LLMS = """# LouWay Mada
 ## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix quel que soit le nombre de passagers)
 - En ville, Antananarivo et moins de 50 km : 150 000 Ar
 - Voyage de 50 à 200 km (Ampefy, Mantasoa, Antsirabe, Andasibe…) : 200 000 Ar
-- Voyage de 200 à 500 km (Tamatave, Fianarantsoa…) : 250 000 Ar
-- Voyage de plus de 500 km (Majunga, Morondava, Tuléar, Diego, Fort-Dauphin…) : 300 000 Ar
+- Voyage de 200 à 600 km (Tamatave, Fianarantsoa, Majunga…) : 250 000 Ar
+- Voyage de plus de 600 km (Morondava, Tuléar, Diego, Fort-Dauphin…) : 300 000 Ar
 - Hors de la ville, repas et nuitée du chauffeur en plus, à la charge du client
 - Location uniquement avec chauffeur : pas de location sans chauffeur
 - Location au mois pour entreprises et ONG : sur devis, à partir de 3 000 000 Ar par mois pour 20 jours ouvrés (chauffeur, assurance, entretien compris) ; 7j/7, 24h/24 ou soirées sur devis ; NIF et STAT communiqués sur demande
