@@ -1,8 +1,8 @@
 # LouWay Mada
 
-> LouWay Mada loue un minibus 11 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+> LouWay Mada loue un minibus 12 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
-## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix de 1 à 11 passagers)
+## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix quel que soit le nombre de passagers)
 - En ville, Antananarivo et moins de 50 km : 150 000 Ar
 - Voyage de 50 à 200 km (Ampefy, Mantasoa, Antsirabe, Andasibe…) : 200 000 Ar
 - Voyage de 200 à 500 km (Tamatave, Fianarantsoa…) : 250 000 Ar
@@ -21,7 +21,7 @@
 
 ## Pages
 - [Location voiture avec chauffeur à Madagascar](https://louwaymada.com/location-voiture-madagascar/)
-- [Minibus 11 places avec chauffeur](https://louwaymada.com/location-minibus-avec-chauffeur/)
+- [Minibus 12 places avec chauffeur](https://louwaymada.com/location-minibus-avec-chauffeur/)
 - [Transfert aéroport Ivato](https://louwaymada.com/transfert-aeroport-ivato/)
 - [Voyages en province](https://louwaymada.com/destinations/)
 - [Location au mois pour entreprises](https://louwaymada.com/location-voiture-entreprise/)

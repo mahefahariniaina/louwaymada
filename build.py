@@ -118,7 +118,7 @@ PHOTOS = {
 
 SERVICES = [
     ("location", "/location-voiture-madagascar/", "Location voiture avec chauffeur", "À Tana et dans toute l'île"),
-    ("minibus", "/location-minibus-avec-chauffeur/", "Minibus 11 places", "Familles, groupes, événements"),
+    ("minibus", "/location-minibus-avec-chauffeur/", "Minibus 12 places", "Familles, groupes, événements"),
     ("aeroport", "/transfert-aeroport-ivato/", "Transfert aéroport Ivato", "Arrivées et départs, jour et nuit"),
     ("destinations", "/destinations/", "Voyages en province", "RN2, RN4, RN7 et plus"),
     ("entreprises", "/location-voiture-entreprise/", "Location au mois", "Entreprises et ONG"),
@@ -151,7 +151,7 @@ def quote_form(title="Votre devis en 2 minutes", sub="Réponse rapide sur WhatsA
 </div>
 <div class="field-row">
 <div class="field"><label for="q-date">Dates ou période *</label><input id="q-date" name="periode" required placeholder="Ex. du 12 au 15 décembre"></div>
-<div class="field"><label for="q-pax">Passagers</label><select id="q-pax" name="passagers"><option>1 à 4</option><option>5 à 8</option><option>9 à 11 (maximum)</option></select></div>
+<div class="field"><label for="q-pax">Passagers</label><select id="q-pax" name="passagers"><option>1 à 4</option><option>5 à 8</option><option>9 et plus (12 places avec chauffeur)</option></select></div>
 </div>
 <div class="field-row">
 <div class="field"><label for="q-nom">Votre nom *</label><input id="q-nom" name="nom" required autocomplete="name"></div>
@@ -207,7 +207,7 @@ def footer():
 <p>Location de voiture avec chauffeur à Madagascar. Antananarivo et toutes les provinces.</p></div>
 <div><h3>Nos services</h3><ul>
 <li><a href="/location-voiture-madagascar/">Location voiture Madagascar</a></li>
-<li><a href="/location-minibus-avec-chauffeur/">Minibus 11 places avec chauffeur</a></li>
+<li><a href="/location-minibus-avec-chauffeur/">Minibus 12 places avec chauffeur</a></li>
 <li><a href="/transfert-aeroport-ivato/">Transfert aéroport Ivato</a></li>
 <li><a href="/location-voiture-entreprise/">Location au mois entreprises</a></li>
 <li><a href="/destinations/">Voyages en province</a></li></ul></div>
@@ -236,7 +236,7 @@ BUSINESS = {
     "url": SITE + "/",
     "logo": SITE + "/assets/img/icon-512.png",
     "image": SITE + "/assets/img/og-image.png",
-    "description": "Location de voiture et de minibus 11 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
+    "description": "Location de voiture et de minibus 12 places avec chauffeur à Antananarivo et dans toutes les provinces de Madagascar.",
     "slogan": "Madagascar, en toute confiance",
     "telephone": PHONE.replace(" ", ""),
     "email": EMAIL,
@@ -259,9 +259,9 @@ BUSINESS = {
 
 LLMS = """# LouWay Mada
 
-> LouWay Mada loue un minibus 11 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
+> LouWay Mada loue un minibus 12 places climatisé, toujours avec chauffeur, partout à Madagascar (basé à Antananarivo), pour la ville, l'aéroport d'Ivato et les voyages en province. Entreprise déclarée à Madagascar (NIF et STAT), véhicule et passagers assurés.
 
-## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix de 1 à 11 passagers)
+## Prix par jour, chauffeur compris (carburant et frais du chauffeur en voyage en plus, même prix quel que soit le nombre de passagers)
 - En ville, Antananarivo et moins de 50 km : 150 000 Ar
 - Voyage de 50 à 200 km (Ampefy, Mantasoa, Antsirabe, Andasibe…) : 200 000 Ar
 - Voyage de 200 à 500 km (Tamatave, Fianarantsoa…) : 250 000 Ar
@@ -280,7 +280,7 @@ LLMS = """# LouWay Mada
 
 ## Pages
 - [Location voiture avec chauffeur à Madagascar]({SITE}/location-voiture-madagascar/)
-- [Minibus 11 places avec chauffeur]({SITE}/location-minibus-avec-chauffeur/)
+- [Minibus 12 places avec chauffeur]({SITE}/location-minibus-avec-chauffeur/)
 - [Transfert aéroport Ivato]({SITE}/transfert-aeroport-ivato/)
 - [Voyages en province]({SITE}/destinations/)
 - [Location au mois pour entreprises]({SITE}/location-voiture-entreprise/)
@@ -454,7 +454,7 @@ def article_page(a, others):
 <aside class="article-aside">
 <div class="aside-box">
 <h3>Besoin d'un chauffeur ?</h3>
-<p>Minibus 11 places climatisé avec chauffeur, partout à Madagascar.</p>
+<p>Minibus 12 places climatisé avec chauffeur, partout à Madagascar.</p>
 <p class="price" style="font-size:26px">150 000 Ar<small>la journée en ville, carburant en plus</small></p>
 <a class="btn btn-wa" style="width:100%" href="https://wa.me/{{{{WA}}}}" target="_blank" rel="noopener">{{{{ICON:chat}}}} Demander un devis</a>
 <a class="aside-link" href="/tarifs/">Voir tous les tarifs →</a>
