@@ -116,6 +116,8 @@ p{margin:0 0 1em}
 @supports not (clip-path:inset(0)){.road path{animation:none}}
 
 /* Héros de l'accueil */
+.hero.home .hero-bg{object-position:100% 100%}
+.hero.home.photo::before{background:linear-gradient(180deg,rgba(10,26,63,.7) 0,rgba(10,26,63,0) 200px),linear-gradient(90deg,rgba(10,26,63,.9) 0%,rgba(10,26,63,.62) 40%,rgba(10,26,63,.2) 70%,rgba(10,26,63,.12) 100%),linear-gradient(0deg,rgba(10,26,63,.85) 0%,rgba(10,26,63,0) 40%)}
 .hero.home{padding-bottom:clamp(120px,12vw,170px);min-height:min(940px,100svh)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,88px);align-items:center}
 .hero.home h1{font-size:clamp(44px,6.4vw,88px)}
@@ -500,7 +502,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .info .ico{width:44px;height:44px}
   .info b{font-size:16px}
   .road{height:50px;bottom:14px}
-  .hero.photo::before{background:linear-gradient(180deg,rgba(10,26,63,.82) 0%,rgba(10,26,63,.62) 45%,rgba(10,26,63,.92) 100%)}
+  .hero.photo::before,.hero.home.photo::before{background:linear-gradient(180deg,rgba(10,26,63,.82) 0%,rgba(10,26,63,.62) 45%,rgba(10,26,63,.92) 100%)}
   .hero-stats{display:grid;grid-template-columns:1fr 1fr}
   .hero-stats li:first-child{grid-column:span 2}
   .trust-bar .container{justify-content:flex-start;flex-direction:column;gap:12px}
@@ -513,3 +515,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .cookie-actions{display:flex;gap:10px;flex:0 0 auto}
 .cookie-actions .btn{min-height:44px;padding:0 20px;font-size:15px}
 .cookie-reopen{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+@media (max-width:960px){.hero.home .hero-bg{height:min(100%,860px);object-position:58% 100%}.hero.home{background:var(--navy)}}
