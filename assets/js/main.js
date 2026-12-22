@@ -193,3 +193,16 @@
     if (e.target.closest('[data-cookie-reopen]')) { e.preventDefault(); show(); }
   });
 })();
+
+/* Minibus 3D : le script n'est chargé qu'à l'approche de la section */
+(function () {
+  var van = document.querySelector('[data-van3d]');
+  if (!van || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e, o) {
+    if (!e.some(function (x) { return x.isIntersecting; })) return;
+    o.disconnect();
+    var s = document.createElement('script');
+    s.src = van.getAttribute('data-van3d');
+    document.body.appendChild(s);
+  }, { rootMargin: '600px' }).observe(van);
+})();

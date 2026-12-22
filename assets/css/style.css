@@ -532,3 +532,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media (max-width:960px){.hero.home .hero-bg{height:min(100%,860px);object-position:58% 100%}.hero.home{background:var(--navy)}}
 .hero-bg[src*="van-nuages"]{object-position:50% 74%}
 .hero-bg[src*="van-porte-ouverte"]{object-position:60% 70%}
+
+/* Minibus 3D sur socle tournant (page minibus) */
+.van3d{position:relative;border-radius:var(--r-l);overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 42%,#fff 0%,var(--pale) 60%,#DCE7FB 100%);height:clamp(340px,46vw,560px)}
+.van3d canvas{position:absolute;inset:0;width:100%;height:100%;display:none;cursor:grab;touch-action:pan-y}
+.van3d-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.van3d.is-on canvas{display:block}.van3d.is-on .van3d-photo{display:none}
+.van3d.is-drag canvas{cursor:grabbing}
+.van3d:not(.is-on) button{display:none}
+.van3d-arrow{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(10,26,63,.12)}
+.van3d-arrow.prev{left:20px}.van3d-arrow.next{right:20px}
+.van3d-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.van3d-views{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.van3d-views button{pointer-events:auto;border:0;border-radius:999px;background:#fff;color:var(--navy);font:600 15px/1 var(--text);padding:14px 20px;cursor:pointer;box-shadow:0 6px 20px rgba(10,26,63,.1)}
+.van3d-tag{position:absolute;left:-11px;top:-13px;padding:7px 11px 7px 21px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(10,26,63,.16);pointer-events:none;opacity:0;transition:opacity .25s;font:600 13px/12px var(--text);color:var(--navy);white-space:nowrap}
+.van3d-tag.on{opacity:1}
+.van3d-tag::before{content:"";position:absolute;left:7px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.van3d-tag.lum::before{background:#F57F0A}
+.van3d-arrow:hover,.van3d-views button:hover{background:var(--navy);color:#fff}
+.van3d-views button.go{background:var(--blue);color:#fff}.van3d-views button.go:hover{background:var(--blue-dark)}
+.van3d-views button[aria-pressed=true]{background:var(--navy);color:#fff}
+.van3d .in,.van3d.is-inside .out{display:none}.van3d.is-inside .in{display:flex}
+.van3d.is-inside canvas{touch-action:none}
+@media(max-width:640px){.van3d{height:430px}.van3d-views{flex-wrap:wrap;padding:0 12px}.van3d-arrow{width:44px;height:44px;margin-top:-22px}.van3d-arrow.prev{left:10px}.van3d-arrow.next{right:10px}.van3d-views button{padding:14px 15px;font-size:14px}}
