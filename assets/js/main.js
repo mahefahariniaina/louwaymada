@@ -198,6 +198,9 @@
 (function () {
   var van = document.querySelector('[data-van3d]');
   if (!van || !('IntersectionObserver' in window)) return;
+  // extrait de l'accueil : la photo suffit sur un téléphone très faible ou une connexion lente
+  var c = navigator.connection || {};
+  if (!van.querySelector('[data-inside]') && (navigator.deviceMemory <= 2 || c.saveData || /2g/.test(c.effectiveType || ''))) return;
   new IntersectionObserver(function (e, o) {
     if (!e.some(function (x) { return x.isIntersecting; })) return;
     o.disconnect();

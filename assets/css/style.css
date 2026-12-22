@@ -555,3 +555,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .van3d .in,.van3d.is-inside .out{display:none}.van3d.is-inside .in{display:flex}
 .van3d.is-inside canvas{touch-action:none}
 @media(max-width:640px){.van3d{height:430px}.van3d-views{flex-wrap:wrap;padding:0 12px}.van3d-arrow{width:44px;height:44px;margin-top:-22px}.van3d-arrow.prev{left:10px}.van3d-arrow.next{right:10px}.van3d-views button{padding:14px 15px;font-size:14px}}
+/* extrait 3D de l'accueil */
+.van3d-views a{pointer-events:auto;border-radius:999px;background:var(--blue);color:#fff;font:600 15px/1 var(--text);padding:14px 20px;text-decoration:none;box-shadow:0 6px 20px rgba(10,26,63,.1)}
+.van3d-views a:hover{background:var(--blue-dark)}
+.van3d:not(.is-on) .van3d-views a{display:none}
+.vehicle .van3d{height:clamp(420px,44vw,580px)}
+@media(min-width:641px){.van-mosaic.strip{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;height:clamp(200px,22vw,280px);margin-top:clamp(28px,4vw,48px)}.van-mosaic.strip figure:first-child{grid-row:auto;grid-column:auto}}
+@media(max-width:640px){.vehicle .van3d{height:400px}.van3d-views a{padding:14px 15px;font-size:14px}.van-mosaic.strip{margin-top:12px}}

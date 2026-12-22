@@ -853,13 +853,13 @@
   function sync() {
     const open = goal.fl + goal.fr + goal.sl + goal.sr > 0;
     bDoor.setAttribute('aria-pressed', open); bDoor.textContent = open ? 'Fermer les portes' : 'Ouvrir les portes';
-    bBoot.setAttribute('aria-pressed', !!goal.tail); bBoot.textContent = goal.tail ? 'Fermer le coffre' : 'Ouvrir le coffre';
+    if (bBoot) { bBoot.setAttribute('aria-pressed', !!goal.tail); bBoot.textContent = goal.tail ? 'Fermer le coffre' : 'Ouvrir le coffre'; }
     root.classList.toggle('is-inside', !!inGoal); root.querySelectorAll('[data-seat]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.seat === seatGoal));
   }
   bDoor.addEventListener('click', () => { const o = goal.fl + goal.fr + goal.sl + goal.sr > 0 ? 0 : 1; goal.fl = goal.fr = goal.sl = goal.sr = o; if (o) face(-38); hold(12000); sync(); ask(); });
-  bBoot.addEventListener('click', () => { goal.tail = goal.tail ? 0 : 1; if (goal.tail) face(62); hold(12000); sync(); ask(); });
-  bIn.addEventListener('click', () => { inGoal = 1; goal.sr = 1; vel = 0; tYaw = null; iy = 0; ip = -.2; seatX = seatGoal = -.34; sync(); ask(); });
-  q('[data-outside]').addEventListener('click', () => { inGoal = 0; tYaw = null; vel = 0; hold(); sync(); ask(); });
+  if (bBoot) bBoot.addEventListener('click', () => { goal.tail = goal.tail ? 0 : 1; if (goal.tail) face(62); hold(12000); sync(); ask(); });
+  if (bIn) bIn.addEventListener('click', () => { inGoal = 1; goal.sr = 1; vel = 0; tYaw = null; iy = 0; ip = -.2; seatX = seatGoal = -.34; sync(); ask(); });
+  if (bIn) q('[data-outside]').addEventListener('click', () => { inGoal = 0; tYaw = null; vel = 0; hold(); sync(); ask(); });
   root.querySelectorAll('[data-seat]').forEach(b => b.addEventListener('click', () => { seatGoal = +b.dataset.seat; tYaw = round(iy / (2 * PI)) * 2 * PI; ip = seatGoal > .3 ? -.4 : -.2; sync(); ask(); }));
   root.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => { const s = 45 * DEG * b.dataset.turn, from = tYaw === null ? (inGoal ? iy : yaw) : tYaw; vel = 0; tYaw = from + s; hold(); ask(); }));
   const HANDLE = { fr: [[.7, 1.05, .95], [0, 0, 1]], fl: [[.7, 1.05, -.95], [0, 0, -1]], sr: [[-.33, 1.05, .95], [0, 0, 1]], sl: [[-.33, 1.05, -.95], [0, 0, -1]], tail: [[-2.5, 1.2, 0], [-1, 0, 0]] };
@@ -878,7 +878,7 @@
   ['pointerup', 'pointercancel'].forEach(t => canvas.addEventListener(t, () => { drag = null; root.classList.remove('is-drag'); hold(); ask(); }));
   let rsz = 0; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { fit(); key = ''; if (visible) { draw(); ask(); } }, 120); });
   canvas.addEventListener('webglcontextlost', () => { visible = false; root.classList.remove('is-on'); });
-  root.classList.add('is-on'); sync(); mark(); occlusion().then(() => { ready = true; key = ''; mark(); ask(); }); // le minibus s'affiche, les ombres fines arrivent juste après
+  root.classList.add('is-on'); sync(); mark(); occlusion().then(() => { ready = true; key = ''; mark(); ask(); }); if (bIn && location.hash === '#a-bord') bIn.click(); // le minibus s'affiche, les ombres fines arrivent juste après
   new IntersectionObserver(e => { visible = e[0].isIntersecting; if (visible) { draw(); ask(); } }, { rootMargin: '80px' }).observe(root);
   root.van3d = { set(o) { tYaw = null; vel = 0; idleAt = Infinity; sharp = true; if ('yaw' in o) yaw = o.yaw * DEG; if ('pitch' in o) pitch = o.pitch * DEG; for (const k in doors) if (k in o) doors[k] = goal[k] = o[k]; if ('inside' in o) inside = inGoal = o.inside; if ('x' in o) seatX = seatGoal = o.x; if ('look' in o) iy = o.look * DEG; if ('ip' in o) ip = o.ip; sync(); draw(); }, tris, ms: marks, get yaw() { return yaw / DEG; }, get scale() { return scale; } };
   }
