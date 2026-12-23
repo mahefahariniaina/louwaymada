@@ -230,7 +230,7 @@ def footer():
 <li>Antananarivo, Madagascar</li></ul></div>
 </div>
 <p class="footer-trust">{icon("shield")} Entreprise déclarée à Madagascar (NIF et STAT) · Véhicule et passagers assurés</p>
-<div class="footer-bottom"><span>© {year} LouWay Mada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a> · <button type="button" class="cookie-reopen" data-cookie-reopen>Cookies</button></span><span>Location de voiture avec chauffeur à Madagascar</span></div>
+<div class="footer-bottom"><span>© {year} LouWay Mada. Tous droits réservés. · <a href="/mentions-legales/">Mentions légales et confidentialité</a> · <button type="button" class="cookie-reopen" data-cookie-reopen>Cookies</button></span><span>Location de voiture avec chauffeur à Madagascar</span><a class="footer-credit" href="https://mahefatech.com/" target="_blank" rel="noopener" aria-label="Site réalisé par Mahefa Tech (nouvel onglet)">Site réalisé par <svg viewBox="126 52 108 119" aria-hidden="true"><path d="M180 58l48 27v53l-48 27-48-27V85z" fill="#0A2218" stroke="#00C49A" stroke-width="6" stroke-linejoin="round"/><path d="M150 138V85l15 23 15-16 15 16 15-23v53" fill="none" stroke="#F5F0E8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><b>MAHEFA <i>TECH</i></b></a></div>
 </div></footer>
 <a class="wa-float" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">{icon("chat")}</a>'''
 
